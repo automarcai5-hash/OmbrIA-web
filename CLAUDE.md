@@ -108,3 +108,4 @@ La skill **`auditoria-seo`** está en [.claude/skills/auditoria-seo/SKILL.md](.c
 - Todo en español, también los commits (cortos, estilo "Sección: qué cambia").
 - Para probar en local: `python -m http.server` en esta carpeta. Las rutas con `/` inicial (`/cookies.js`, `/diagnostico`) no funcionan abriendo el archivo directamente.
 - Nunca poner claves (n8n, Airtable…) en el código de la web: todo lo que hay aquí es público.
+- **Regalos de los reels 39–45 (2026-11-30, `noindex`, misma estructura que `ia-local`):** `web-claude` (WEB), `instagram-claude` (DATOS), `miniaturas-claude` (MINIATURA), `borradores-gmail` (BORRADOR), `claude-reflect` (WRAPPED) y `prompts-trabajo` (TRABAJO), con su rewrite en `vercel.json` y su entrada en el catálogo `RECURSOS` del flujo del lead magnet (copia previa en `../copias-flujos/lead-magnet-itHEc4poAv71nK6q-2026-11-30-antes-regalos-reels.json`). Generadas con un script a partir de `ia-local.html`.
