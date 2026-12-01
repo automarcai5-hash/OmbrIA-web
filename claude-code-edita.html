@@ -144,19 +144,52 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .aparece { opacity: 1; transform: none; }
   }
+
+  /* Toque profesional (2026-12-01): barra, autor, imagen del resultado, cierre y pie */
+  .ico svg { width: 20px; height: 20px; color: var(--azul-claro); }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 16px 0; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; color: var(--title); text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+  .marca img { width: 34px; height: 34px; border-radius: 9px; background: #fff; padding: 2px; box-shadow: 0 0 0 1px var(--line-hi), 0 6px 20px -6px rgba(46,155,255,.6); }
+  .marca small { color: var(--muted); font-weight: 500; }
+  .barra .red { display: inline-flex; align-items: center; gap: 7px; color: var(--azul-claro); text-decoration: none; font-size: .9rem; padding: 7px 13px; border: 1px solid var(--line); border-radius: 50px; background: rgba(46,155,255,.06); transition: border-color .2s, background .2s; }
+  .barra .red:hover { border-color: var(--line-hi); background: rgba(46,155,255,.14); }
+  .barra .red svg { width: 16px; height: 16px; }
+  .autor { display: inline-flex; max-width: 100%; align-items: center; gap: 12px; margin: 26px auto 0; padding: 8px 18px 8px 8px; border: 1px solid var(--line); border-radius: 60px; background: var(--panel); backdrop-filter: blur(8px); text-align: left; }
+  .autor img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--azul), 0 0 18px -2px rgba(46,155,255,.8); }
+  .autor strong { display: block; color: var(--title); font-size: .98rem; line-height: 1.25; }
+  .autor span { color: var(--muted); font-size: .85rem; line-height: 1.3; }
+  .vista { margin: 34px auto 0; max-width: 720px; }
+  .vista .marco { position: relative; border-radius: 18px; padding: 10px; background: linear-gradient(160deg, rgba(46,155,255,.35), rgba(46,155,255,.04) 40%, rgba(255,138,61,.18)); box-shadow: 0 30px 80px -30px rgba(46,155,255,.65); }
+  .vista img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; border-radius: 12px; background: #03050A; }
+  .vista.vertical { max-width: 430px; }
+  .vista figcaption { margin-top: 12px; color: var(--muted); font-size: .9rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .vista figcaption::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--azul); box-shadow: 0 0 10px var(--azul); }
+  .cta-final { display: flex; gap: 16px; align-items: center; }
+  .cta-final .cta-foto { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--naranja), 0 0 20px -4px rgba(255,138,61,.8); }
+  .cta-final .cta-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; background: linear-gradient(135deg, #FF9A52, #F06A1F); color: #fff !important; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 50px; box-shadow: 0 10px 26px -10px rgba(255,138,61,.9); }
+  .cta-final .cta-btn svg { width: 16px; height: 16px; }
+  .pie { border-top: 1px solid var(--line); margin-top: 20px; padding: 28px 16px 44px; text-align: center; color: var(--muted); font-size: .88rem; }
+  .pie .fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 10px; }
+  .pie a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .pie a:hover { color: var(--azul-claro); }
+  .pie svg { width: 15px; height: 15px; }
+  @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
 </style>
 </head>
 <body>
 <div class="fondo" aria-hidden="true"><span class="halo h1"></span><span class="halo h2"></span><span class="halo h3"></span></div>
+<nav class="barra wrap" aria-label="OmbrIA"><a class="marca" href="/"><img src="assets/logo.png" alt="" width="34" height="34"><span>Marc · <small>OmbrIA</small></span></a><a class="red" href="https://www.instagram.com/marcchirlaque.ia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>@marcchirlaque.ia</span></a></nav>
 <header class="hero wrap">
   <span class="eyebrow">Guía gratuita · Claude Code edita tus vídeos</span>
   <h1>Graba así y deja que la IA te <span class="brillo">edite el vídeo</span></h1>
   <p class="lead">Los 10 puntos que he aprendido grabando mis vídeos de YouTube para que Claude Code los edite bien: cómo grabar, qué hacer cuando te equivocas y qué revisar tú al final.</p>
+  <div class="autor aparece"><img src="assets/marc-perfil.jpg" alt="Marc Chirlaque" width="46" height="46"><div><strong>Marc Chirlaque</strong><span>Técnico forestal que monta herramientas con IA</span></div></div>
   <div class="incluye">
-    <div class="aparece"><span class="ico">📌</span><strong>10 puntos</strong><span>Antes, durante y después de grabar</span></div>
-    <div class="aparece"><span class="ico">⚡</span><strong>El prompt</strong><span>Para pedirle la edición a la IA</span></div>
-    <div class="aparece"><span class="ico">🚀</span><strong>Qué revisar</strong><span>Los fallos típicos que tienes que mirar tú</span></div>
+    <div class="aparece"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></span><strong>10 puntos</strong><span>Antes, durante y después de grabar</span></div>
+    <div class="aparece"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><strong>El prompt</strong><span>Para pedirle la edición a la IA</span></div>
+    <div class="aparece"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span><strong>Qué revisar</strong><span>Los fallos típicos que tienes que mirar tú</span></div>
   </div>
+  <figure class="vista aparece"><div class="marco"><img src="assets/regalos/claude-code-edita.jpg" alt="Del vídeo de YouTube donde lo explico" width="1100" height="619" loading="eager"></div><figcaption>Del vídeo de YouTube donde lo explico</figcaption></figure>
 </header>
 
 <main class="wrap">
@@ -224,13 +257,11 @@ Antes de montar el vídeo final, enséñame el plan y espera a que te diga que s
 </pre>
     </article>
 
-    <div class="cta-final">
-      <strong>¿Quieres vídeos para tu empresa sin pasarte horas editando?</strong> Si quieres que te montemos algo así, adaptado a lo que grabáis, la primera llamada es gratuita y sin compromiso: <a href="/diagnostico?utm_source=youtube&amp;utm_content=claude-code-edita">reserva tu llamada</a>.
-    </div>
+    <div class="cta-final"><img class="cta-foto" src="assets/marc-perfil.jpg" alt="Marc" width="64" height="64"><div><strong>¿Quieres vídeos para tu empresa sin pasarte horas editando?</strong> Si quieres que te montemos algo así, adaptado a lo que grabáis, la primera llamada es gratuita y sin compromiso: <a href="/diagnostico?utm_source=youtube&amp;utm_content=claude-code-edita">reserva tu llamada</a>.<br><a class="cta-btn" href="/diagnostico?utm_source=youtube&amp;utm_content=claude-code-edita">Reservar la llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
   </section>
 </main>
 
-<div class="closing-bar">Marc · IA · @marcchirlaque.ia · OmbrIA · info@ombria.es</div>
+<footer class="pie"><div>Marc Chirlaque · OmbrIA · <a href="mailto:info@ombria.es">info@ombria.es</a></div><div class="fila"><a href="https://www.instagram.com/marcchirlaque.ia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a><a href="https://www.youtube.com/@marcchirlaque" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>YouTube</a><a href="/">ombria.es</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></footer>
 
 <script>
 
