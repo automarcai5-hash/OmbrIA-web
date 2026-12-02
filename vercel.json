@@ -36,6 +36,8 @@
     { "source": "/prompts-trabajo", "destination": "/prompts-trabajo.html" },
     { "source": "/skills-claude", "destination": "/skills-claude.html" },
     { "source": "/plugin-google", "destination": "/plugin-google.html" },
+    { "source": "/claude-code-gratis", "destination": "/claude-code-gratis.html" },
+    { "source": "/nod-n8n", "destination": "/nod-n8n.html" },
     { "source": "/hermes-asistente", "destination": "/hermes-asistente.html" },
     { "source": "/cuestionario-clientes", "destination": "/cuestionario-clientes.html" }
   ]
