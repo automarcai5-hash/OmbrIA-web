@@ -39,6 +39,7 @@
     { "source": "/claude-code-gratis", "destination": "/claude-code-gratis.html" },
     { "source": "/nod-n8n", "destination": "/nod-n8n.html" },
     { "source": "/hermes-asistente", "destination": "/hermes-asistente.html" },
+    { "source": "/crm-gratis", "destination": "/crm-gratis.html" },
     { "source": "/cuestionario-clientes", "destination": "/cuestionario-clientes.html" }
   ]
 }
