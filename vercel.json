@@ -40,6 +40,7 @@
     { "source": "/nod-n8n", "destination": "/nod-n8n.html" },
     { "source": "/hermes-asistente", "destination": "/hermes-asistente.html" },
     { "source": "/crm-gratis", "destination": "/crm-gratis.html" },
+    { "source": "/claude-code-7-usos", "destination": "/claude-code-7-usos.html" },
     { "source": "/cuestionario-clientes", "destination": "/cuestionario-clientes.html" }
   ]
 }
