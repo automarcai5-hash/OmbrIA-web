@@ -105,3 +105,23 @@
     else document.addEventListener('DOMContentLoaded', showBanner);
   }
 })();
+
+/* Combo de proyectos de Grabovoi (decidido por Marc el 2026-12-04): conexión con el Creador,
+   circunstancias favorables, éxito, remover obstáculos y todo es posible, en este orden.
+   Va diminuto y en plateado en la esquina superior derecha de todas las páginas.
+   Está aquí porque cookies.js lo cargan todas las páginas, también los artículos del blog. */
+(function () {
+  var CODIGOS = '11981 · 419 588 71 · 71427321 893 · 91688 · 519 7148';
+  function poner() {
+    if (document.getElementById('ombria-sello')) return;
+    var s = document.createElement('div');
+    s.id = 'ombria-sello';
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = CODIGOS;
+    s.style.cssText = 'position:absolute;top:2px;right:6px;z-index:2147483646;font:8px/1 monospace;' +
+      'letter-spacing:.5px;color:#b4b9c0;opacity:.6;pointer-events:none;user-select:none;white-space:nowrap';
+    document.body.appendChild(s);
+  }
+  if (document.body) poner();
+  else document.addEventListener('DOMContentLoaded', poner);
+})();
