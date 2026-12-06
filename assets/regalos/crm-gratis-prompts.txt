@@ -1,0 +1,42 @@
+Hola, Claude. Quiero que me hagas un CRM para mi negocio en un solo archivo index.html, sin servidor y sin pagar nada al mes. Abajo tienes 10 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el PASO 1.
+- Al acabar cada paso, dime en una frase qué has hecho y cómo verlo (abrir index.html con doble clic). Espera a que te diga «sigue» antes del siguiente.
+- Antes del PASO 3, pregúntame el nombre de mi negocio y mi color favorito.
+- Si te pido un cambio entre medias, hazlo y sigue por donde ibas.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · El CRM
+Hazme un CRM para mi negocio en un solo archivo index.html que funcione en mi ordenador, sin servidor y sin pagar nada. Que tenga:
+1) Contactos: nombre, empresa, email, teléfono y de dónde vino (web, Instagram, recomendación, llamada).
+2) Un tablero con las fases Nuevo, Contactado, Propuesta, Ganado y Perdido, donde pueda arrastrar cada contacto de una fase a otra.
+3) El próximo seguimiento de cada contacto, y arriba una lista «Hoy toca» con los de hoy o atrasados.
+4) Notas en cada contacto, con su fecha.
+5) Un resumen arriba: cuántos hay en cada fase y cuánto dinero hay en propuestas.
+Que guarde los datos en el navegador, que pueda exportarlos a Excel (CSV) y que se vea bien en el móvil. Diseño moderno y oscuro. Mete 8 contactos de ejemplo inventados.
+
+PASO 2 · Importar tus contactos
+Añade un botón «Importar» para cargar mis contactos desde un archivo CSV o Excel. Que me enseñe cómo va a quedar antes de guardarlos.
+
+PASO 3 · Que sea tuyo
+Ponle arriba el nombre de mi negocio y usa mi color como color principal (pregúntamelos antes). Que todo el diseño combine con ese color.
+
+PASO 4 · De dónde vienen tus clientes
+Añade una sección «De dónde vienen» con una gráfica: por cada origen (web, Instagram, recomendación, llamada), cuántos contactos han entrado y cuántos han acabado en «Ganado», con el porcentaje.
+
+PASO 5 · Que no se te escape ningún seguimiento
+Cuando abra el CRM, si tengo seguimientos para hoy o atrasados, que salga un aviso arriba («Hoy tienes X seguimientos») con un botón en cada uno para llamar o escribir un email.
+
+PASO 6 · La ficha de cada cliente
+Cuando pulse en un contacto, ábreme una ficha con todo su historial: las notas, cada cambio de fase con su fecha y el próximo seguimiento. Y un botón para añadir una nota rápida sin salir de la ficha.
+
+PASO 7 · Buscador y filtros
+Añade un buscador arriba que encuentre contactos por nombre, empresa o email mientras escribo, y filtros por fase y por origen. Que los filtros se puedan combinar.
+
+PASO 8 · Mensajes ya escritos
+Añade plantillas de mensaje para el primer contacto, el seguimiento y «te he enviado la propuesta», que se rellenen solas con el nombre del contacto. En cada una, un botón para copiar el texto y otro que abra WhatsApp con el mensaje ya escrito.
+
+PASO 9 · Copia de seguridad
+Añade un botón «Copia de seguridad» que descargue todos mis datos en un archivo, y otro «Restaurar» para volver a cargarlo. Si hace más de 7 días que no hago una copia, que me lo recuerde al abrir el CRM.
+
+PASO 10 · El informe del mes
+Añade una pestaña «Informe» con lo de este mes: contactos nuevos, propuestas enviadas, ventas ganadas y dinero ganado, comparado con el mes anterior, con flechas verdes o rojas.

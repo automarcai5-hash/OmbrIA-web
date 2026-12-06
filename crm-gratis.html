@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 22px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -215,12 +222,62 @@
   <section class="card" id="prompts" hidden>
     <span class="eyebrow">Tus prompts</span>
     <h2 id="prompts-titulo">Aquí los tienes</h2>
-    <p>Pégalos en Claude Code de uno en uno y en este orden. Cuando acabe cada uno, abre <code>index.html</code> con doble clic y míralo en el navegador antes de pasar al siguiente.</p>
 
     <h3>▶ El vídeo</h3>
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WVMyPEhhQAM" title="El vídeo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-    <h3>Antes de empezar</h3>
-    <p>Crea una carpeta vacía (por ejemplo <code>mi-crm</code>), ábrela en VS Code con <strong>Archivo → Abrir carpeta</strong> y abre Claude Code dentro. A mí el primero me tardó unos 3 minutos y cada cambio, de 1 a 3 minutos.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Crea una carpeta vacía (por ejemplo <code>mi-crm</code>), ábrela en VS Code y abre Claude Code.</span></li>
+      <li><span>Pulsa el botón, pégalo en Claude y dale a Enter.</span></li>
+      <li><span>Cuando acabe cada paso, míralo y escríbele «sigue».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude</button></div>
+    <pre id="todo" hidden>Hola, Claude. Quiero que me hagas un CRM para mi negocio en un solo archivo index.html, sin servidor y sin pagar nada al mes. Abajo tienes 10 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el PASO 1.
+- Al acabar cada paso, dime en una frase qué has hecho y cómo verlo (abrir index.html con doble clic). Espera a que te diga «sigue» antes del siguiente.
+- Antes del PASO 3, pregúntame el nombre de mi negocio y mi color favorito.
+- Si te pido un cambio entre medias, hazlo y sigue por donde ibas.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · El CRM
+Hazme un CRM para mi negocio en un solo archivo index.html que funcione en mi ordenador, sin servidor y sin pagar nada. Que tenga:
+1) Contactos: nombre, empresa, email, teléfono y de dónde vino (web, Instagram, recomendación, llamada).
+2) Un tablero con las fases Nuevo, Contactado, Propuesta, Ganado y Perdido, donde pueda arrastrar cada contacto de una fase a otra.
+3) El próximo seguimiento de cada contacto, y arriba una lista «Hoy toca» con los de hoy o atrasados.
+4) Notas en cada contacto, con su fecha.
+5) Un resumen arriba: cuántos hay en cada fase y cuánto dinero hay en propuestas.
+Que guarde los datos en el navegador, que pueda exportarlos a Excel (CSV) y que se vea bien en el móvil. Diseño moderno y oscuro. Mete 8 contactos de ejemplo inventados.
+
+PASO 2 · Importar tus contactos
+Añade un botón «Importar» para cargar mis contactos desde un archivo CSV o Excel. Que me enseñe cómo va a quedar antes de guardarlos.
+
+PASO 3 · Que sea tuyo
+Ponle arriba el nombre de mi negocio y usa mi color como color principal (pregúntamelos antes). Que todo el diseño combine con ese color.
+
+PASO 4 · De dónde vienen tus clientes
+Añade una sección «De dónde vienen» con una gráfica: por cada origen (web, Instagram, recomendación, llamada), cuántos contactos han entrado y cuántos han acabado en «Ganado», con el porcentaje.
+
+PASO 5 · Que no se te escape ningún seguimiento
+Cuando abra el CRM, si tengo seguimientos para hoy o atrasados, que salga un aviso arriba («Hoy tienes X seguimientos») con un botón en cada uno para llamar o escribir un email.
+
+PASO 6 · La ficha de cada cliente
+Cuando pulse en un contacto, ábreme una ficha con todo su historial: las notas, cada cambio de fase con su fecha y el próximo seguimiento. Y un botón para añadir una nota rápida sin salir de la ficha.
+
+PASO 7 · Buscador y filtros
+Añade un buscador arriba que encuentre contactos por nombre, empresa o email mientras escribo, y filtros por fase y por origen. Que los filtros se puedan combinar.
+
+PASO 8 · Mensajes ya escritos
+Añade plantillas de mensaje para el primer contacto, el seguimiento y «te he enviado la propuesta», que se rellenen solas con el nombre del contacto. En cada una, un botón para copiar el texto y otro que abra WhatsApp con el mensaje ya escrito.
+
+PASO 9 · Copia de seguridad
+Añade un botón «Copia de seguridad» que descargue todos mis datos en un archivo, y otro «Restaurar» para volver a cargarlo. Si hace más de 7 días que no hago una copia, que me lo recuerde al abrir el CRM.
+
+PASO 10 · El informe del mes
+Añade una pestaña «Informe» con lo de este mes: contactos nuevos, propuestas enviadas, ventas ganadas y dinero ganado, comparado con el mes anterior, con flechas verdes o rojas.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/crm-gratis-prompts.txt" download>Descárgalo</a> y arrástralo a Claude. A mí el primer paso me tardó unos 3 minutos y cada cambio, de 1 a 3.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
     <h3>Los 5 prompts del vídeo</h3>
     <article class="prompt">
       <div class="prompt-head"><div><span class="tag">PROMPT 1</span><h3>El CRM</h3></div><button class="copiar" type="button" data-target="p1">Copiar</button></div>
@@ -269,6 +326,7 @@ Que guarde los datos en el navegador, que pueda exportarlos a Excel (CSV) y que 
       <div class="prompt-head"><div><span class="tag">MEJORA 5</span><h3>El informe del mes</h3></div><button class="copiar" type="button" data-target="p10">Copiar</button></div>
       <pre id="p10">Añade una pestaña «Informe» con lo de este mes: contactos nuevos, propuestas enviadas, ventas ganadas y dinero ganado, comparado con el mes anterior, con flechas verdes o rojas.</pre>
     </article>
+    </details>
     <div class="ok-no">
       <div><h3>Trucos</h3><ul><li>Pídelo punto por punto: una cosa, lo miras y la siguiente</li><li>Si algo no te gusta, díselo con tus palabras: «esto no se lee bien en el móvil»</li><li>Cambia las fases por las de tu negocio (primera visita, tratamiento, matriculado…)</li><li>Prueba siempre con los contactos de ejemplo antes de meter los tuyos</li></ul></div>
       <div><h3>Lo que nadie te cuenta</h3><ul><li>Los datos viven en tu navegador: exporta a Excel de vez en cuando, es tu copia</li><li>Es para ti solo: para un equipo hace falta una base de datos compartida, como mi ERP</li><li>El CRM no cuesta nada al mes, pero Claude Code sí es de pago (o mira mi vídeo de <a href="/claude-code-gratis">Claude Code gratis</a>)</li><li>Si borras los datos del navegador, se borra el CRM: haz la copia antes</li></ul></div>
@@ -341,6 +399,14 @@ Que guarde los datos en el navegador, que pueda exportarlos a Excel (CSV) y que 
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Pégalo en Claude'; setTimeout(function () { btn.textContent = 'Copiar todo para Claude'; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);
