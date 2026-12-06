@@ -1,0 +1,36 @@
+Hola, NOD. Te paso 10 recados de ejemplo. Haz esto:
+- Primero, enséñame la lista con una frase de cada recado y pregúntame cuál quiero hacer.
+- Si el recado lleva algo entre corchetes [así], pregúntame esos datos antes de empezar.
+- Haz un recado cada vez y, al acabar, espera a que te diga cuál es el siguiente.
+- No envíes, publiques, pagues ni borres nada sin preguntarme antes.
+- Háblame en español y sin tecnicismos.
+
+RECADO 1 · Comparar precios
+Busca el precio del micrófono DJI Mic Mini en cuatro tiendas españolas distintas y hazme una tabla con la tienda, el precio, el coste de envío y el enlace. Ordénala de más barato a más caro.
+
+RECADO 2 · Novedades en un PDF
+Busca las novedades de inteligencia artificial más importantes de esta semana y hazme un PDF de una página con las cinco más importantes: una frase de qué es cada una y su enlace. En español.
+
+RECADO 3 · Rellenar un formulario (sin enviarlo)
+Entra en [web del formulario] y rellénalo con estos datos: [tus datos]. No lo envíes: cuando esté relleno, para y enséñamelo.
+
+RECADO 4 · Una tarea cada mañana
+Cada mañana a las 8, mándame las tres noticias de inteligencia artificial más importantes del día, con una frase de cada una y el enlace.
+
+RECADO 5 · Lista de ideas
+Hazme una lista de 10 ideas para [tema], con una frase de cada una, y ordénalas de la más fácil a la más difícil.
+
+RECADO 6 · Avisarte si baja el precio
+Vigila el precio de [producto] en [tienda] y avísame cuando baje de [precio] €.
+
+RECADO 7 · Vuelos
+Busca vuelos de [origen] a [destino] del [fecha] al [fecha], ida y vuelta, y hazme una tabla con los 5 más baratos: aerolínea, horarios, precio y enlace. No compres nada.
+
+RECADO 8 · Pisos
+Busca pisos de alquiler en [zona] por menos de [precio] € al mes y con [número] habitaciones. Hazme una tabla con el precio, los metros, una frase de cada uno y el enlace.
+
+RECADO 9 · Descargar archivos de una web
+Entra en [web] y descárgame todos los [PDF / archivos] de la sección [sección] en una carpeta. Dime cuántos has descargado.
+
+RECADO 10 · Un documento sobre un tema
+Busca información sobre [tema] en fuentes fiables y prepárame un documento de dos páginas con lo más importante y los enlaces de donde lo has sacado.

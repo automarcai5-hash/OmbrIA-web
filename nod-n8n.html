@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -242,8 +249,53 @@
     </table></div>
     <h3>3 · Lo primero: el límite de gasto</h3>
     <p>En <strong>Usage</strong>, NOD te propone 200 $ al mes. Bájalo (yo lo puse a <strong>10 $</strong>): cuando llega, se para. En tu cuenta de OpenAI pon también un límite al proyecto. Mis cuatro recados del vídeo costaron unos <strong>0,34 $</strong> en total.</p>
-    <h3>4 · 10 recados para copiar y pegar</h3>
-    <p>Cambia lo que va entre corchetes. Los cuatro primeros son los del vídeo.</p>
+    <h3>4 · 10 recados en 1 clic</h3>
+    <ol class="pasos">
+      <li><span>Abre NOD con el límite de gasto ya puesto.</span></li>
+      <li><span>Pulsa el botón, pégalo en el chat de NOD y dale a Enter.</span></li>
+      <li><span>Te enseña los 10 recados y te pregunta cuál quieres hacer. Elige y listo.</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para NOD</button></div>
+    <pre id="todo" hidden>Hola, NOD. Te paso 10 recados de ejemplo. Haz esto:
+- Primero, enséñame la lista con una frase de cada recado y pregúntame cuál quiero hacer.
+- Si el recado lleva algo entre corchetes [así], pregúntame esos datos antes de empezar.
+- Haz un recado cada vez y, al acabar, espera a que te diga cuál es el siguiente.
+- No envíes, publiques, pagues ni borres nada sin preguntarme antes.
+- Háblame en español y sin tecnicismos.
+
+RECADO 1 · Comparar precios
+Busca el precio del micrófono DJI Mic Mini en cuatro tiendas españolas distintas y hazme una tabla con la tienda, el precio, el coste de envío y el enlace. Ordénala de más barato a más caro.
+
+RECADO 2 · Novedades en un PDF
+Busca las novedades de inteligencia artificial más importantes de esta semana y hazme un PDF de una página con las cinco más importantes: una frase de qué es cada una y su enlace. En español.
+
+RECADO 3 · Rellenar un formulario (sin enviarlo)
+Entra en [web del formulario] y rellénalo con estos datos: [tus datos]. No lo envíes: cuando esté relleno, para y enséñamelo.
+
+RECADO 4 · Una tarea cada mañana
+Cada mañana a las 8, mándame las tres noticias de inteligencia artificial más importantes del día, con una frase de cada una y el enlace.
+
+RECADO 5 · Lista de ideas
+Hazme una lista de 10 ideas para [tema], con una frase de cada una, y ordénalas de la más fácil a la más difícil.
+
+RECADO 6 · Avisarte si baja el precio
+Vigila el precio de [producto] en [tienda] y avísame cuando baje de [precio] €.
+
+RECADO 7 · Vuelos
+Busca vuelos de [origen] a [destino] del [fecha] al [fecha], ida y vuelta, y hazme una tabla con los 5 más baratos: aerolínea, horarios, precio y enlace. No compres nada.
+
+RECADO 8 · Pisos
+Busca pisos de alquiler en [zona] por menos de [precio] € al mes y con [número] habitaciones. Hazme una tabla con el precio, los metros, una frase de cada uno y el enlace.
+
+RECADO 9 · Descargar archivos de una web
+Entra en [web] y descárgame todos los [PDF / archivos] de la sección [sección] en una carpeta. Dime cuántos has descargado.
+
+RECADO 10 · Un documento sobre un tema
+Busca información sobre [tema] en fuentes fiables y prepárame un documento de dos páginas con lo más importante y los enlaces de donde lo has sacado.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/nod-n8n-recados.txt" download>Descárgalo</a> y pégalo cuando quieras. Los cuatro primeros son los del vídeo.</p>
+    <details class="todos">
+      <summary>Ver los recados uno a uno</summary>
     <article class="prompt">
       <div class="prompt-head"><div><span class="tag">RECADO 1</span><h3>Comparar precios</h3></div><button class="copiar" type="button" data-target="p1">Copiar</button></div>
       <pre id="p1">Busca el precio del micrófono DJI Mic Mini en cuatro tiendas españolas distintas y hazme una tabla con la tienda, el precio, el coste de envío y el enlace. Ordénala de más barato a más caro.</pre>
@@ -284,6 +336,7 @@
       <div class="prompt-head"><div><span class="tag">RECADO 10</span><h3>Un documento sobre un tema</h3></div><button class="copiar" type="button" data-target="p10">Copiar</button></div>
       <pre id="p10">Busca información sobre [tema] en fuentes fiables y prepárame un documento de dos páginas con lo más importante y los enlaces de donde lo has sacado.</pre>
     </article>
+    </details>
     <p><strong>La regla de NOD:</strong> enviar, publicar, pagar o borrar, solo si se lo pides tú. Si le pides «rellénalo», se para; si le dices «envíalo», lo envía. En <strong>Usage</strong> ves cada botón que ha pulsado, en qué web y lo que ha gastado.</p>
     <h3>5 · Privacidad</h3>
     <p>Por defecto manda datos de uso a n8n para mejorar el programa. Se quita en <strong>Settings → Privacy &amp; data</strong>.</p>
@@ -359,6 +412,15 @@
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Pégalo en NOD'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);
