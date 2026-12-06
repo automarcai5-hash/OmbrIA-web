@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -217,6 +224,72 @@
     <span class="eyebrow">Tus prompts</span>
     <h2 id="prompts-titulo">Aquí tienes los 4 prompts</h2>
     <p>Lo que necesitas y cómo se usan:</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude Code en una carpeta vacía.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Cuando acabe cada paso, míralo y escríbele «sigue».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude Code</button></div>
+    <pre id="todo" hidden>Hola. Quiero montar el CRM de mi empresa en Airtable con n8n. Abajo tienes 4 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · Arranque y base de datos en Airtable
+Quiero montar el CRM de mi empresa en Airtable y quiero que lo construyas tú, paso a paso.
+
+Mi empresa: [qué hacéis, a quién vendéis y cuántos sois]
+Cómo me llegan los clientes hoy: [web, llamadas, redes, boca a boca…]
+Qué se me escapa ahora: [por ejemplo: se me olvida volver a llamar a los interesados]
+
+Antes de crear nada:
+1. Hazme las preguntas que necesites (máximo 10) para entender cómo vendo.
+2. Propónme las tablas y sus campos. Como punto de partida: Leads, Fuentes (de dónde viene cada lead), Interacciones (llamadas, emails, reuniones), Clientes, Servicios y Tareas.
+3. Espera a que te diga «adelante».
+
+Cuando lo apruebe, crea la base con la API de Airtable. Mi token está en la variable de entorno AIRTABLE_TOKEN.
+
+Reglas:
+- Nunca escribas el token ni ninguna otra clave en un archivo.
+- No borres nada sin preguntarme antes.
+- Al terminar, dame un resumen de las tablas y una lista de lo que tengo que comprobar yo.
+
+PROMPT 2 · Que los leads de tu web entren solos
+Ahora conecta el formulario de mi web con el CRM usando n8n. La URL de la API de n8n está en la variable de entorno N8N_API_URL y la clave en N8N_API_KEY.
+
+Crea un flujo que:
+1. Reciba los datos del formulario por un webhook: nombre, email, teléfono, mensaje y las UTMs (utm_source, utm_medium, utm_campaign y utm_content).
+2. Limpie los datos: el nombre con las mayúsculas bien puestas y el email en minúsculas.
+3. Busque si el email ya está en Leads. Si está, que añada una nota a su ficha. Si no, que cree el lead.
+4. Lo enlace con su Fuente según utm_source y utm_content. Si la fuente no existe, que la cree.
+5. Me avise por email de cada lead nuevo.
+
+Dentro de n8n usa credenciales de n8n, nunca claves escritas en los nodos.
+Déjalo desactivado, pruébalo con un lead inventado, enséñame el resultado y bórralo. Después dime qué tengo que poner en el formulario de mi web para que envíe los datos.
+
+PROMPT 3 · El email de seguimientos del día
+Si no existen, añade a Leads los campos «Estado» (Nuevo, Contactado, Reunión, Propuesta, Ganado, Perdido) y «Próximo seguimiento» (fecha).
+
+Después crea un flujo de n8n que, de lunes a viernes a las 8:00, busque los leads con el próximo seguimiento para hoy o atrasado que no estén ganados ni perdidos, y me mande un email con la lista: nombre, empresa, teléfono, último contacto y qué toca hacer con cada uno.
+
+Si un día no hay ninguno, que no mande nada.
+Pruébalo antes de activarlo y dime cómo lo has comprobado.
+
+PROMPT 4 · Ganas un cliente y se pone todo en marcha
+Crea un flujo de n8n que cada 15 minutos busque los leads en estado «Ganado» que todavía no tengan cliente y, para cada uno:
+1. Cree el cliente en Clientes, enlazado con su lead.
+2. Cree el servicio contratado en Servicios.
+3. Cree estas tareas de arranque en Tareas: [escribe aquí tus primeros pasos con un cliente nuevo; por ejemplo: enviar el contrato, pedir accesos, reunión de arranque y primera factura].
+4. Me avise por email de que hay un cliente nuevo.
+
+Asegúrate de que nunca se crea el mismo cliente dos veces.
+Pruébalo con un lead inventado, enséñame lo que se ha creado y después bórralo todo.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/crm-claude-code-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
     <ol class="pasos">
       <li><span><strong>Claude Code</strong> (necesita un plan de pago de Claude), una cuenta de <strong>Airtable</strong> (la gratuita sirve para empezar) y <strong>n8n</strong> (en la nube o en tu servidor).</span></li>
       <li><span>Guarda tus claves de Airtable y de n8n como <strong>variables de entorno</strong> de tu ordenador (AIRTABLE_TOKEN, N8N_API_URL y N8N_API_KEY). Así Claude las usa sin que estén escritas en ningún archivo.</span></li>
@@ -285,6 +358,7 @@ Asegúrate de que nunca se crea el mismo cliente dos veces.
 Pruébalo con un lead inventado, enséñame lo que se ha creado y después bórralo todo.
 </pre>
     </article>
+    </details>
 
     <div class="cta-final"><img class="cta-foto" src="assets/marc-perfil.jpg" alt="Marc" width="64" height="64"><div><strong>¿Tienes una empresa del sector ambiental?</strong> Si prefieres que te lo monte yo, adaptado a cómo trabajáis, la primera llamada es gratuita y sin compromiso: <a href="/diagnostico">reserva tu llamada</a>.<br><a class="cta-btn" href="/diagnostico">Reservar la llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
   </section>
@@ -354,6 +428,15 @@ Pruébalo con un lead inventado, enséñame lo que se ha creado y después bórr
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

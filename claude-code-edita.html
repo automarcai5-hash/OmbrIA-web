@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,36 @@
     <span class="eyebrow">Tu lista</span>
     <h2 id="prompts-titulo">Aquí tienes la lista</h2>
     <p>La IA edita muy bien, pero solo con lo que le das. Cuanto mejor grabes, menos tendrás que corregir.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude Code en una carpeta vacía.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Cuando acabe cada paso, míralo y escríbele «sigue».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude Code</button></div>
+    <pre id="todo" hidden>Hola. Quiero que me edites un vídeo para YouTube. Abajo tienes el encargo. Hazlo así:
+- Si lleva algo entre corchetes [así], pregúntamelo antes de empezar.
+- Cuando acabes, dime en una frase qué has hecho y cómo verlo.
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT · Pedirle la edición a Claude Code
+En esta carpeta tienes las grabaciones de un vídeo para YouTube:
+- [cara.mp4]: lo que digo a cámara (el inicio y el final).
+- [pantalla.mp4]: la grabación de la pantalla, con mi explicación.
+
+Edítalo así:
+1. Transcríbelo palabra a palabra.
+2. Quita los silencios largos y, cuando repita una frase, quédate con la última toma.
+3. Comprueba que ningún corte se come una sílaba.
+4. Si en la pantalla sale algún dato privado (claves, correos, nombres de clientes), tápalo y dime dónde estaba.
+5. Avísame si digo algo que no coincide con lo que se ve en la grabación.
+6. Al final, dame la lista de cortes, los capítulos y una propuesta de descripción.
+
+Antes de montar el vídeo final, enséñame el plan y espera a que te diga que sí.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/claude-code-edita-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
 
     <h3>Antes de grabar</h3>
     <ol class="pasos">
@@ -256,6 +293,7 @@ Edítalo así:
 Antes de montar el vídeo final, enséñame el plan y espera a que te diga que sí.
 </pre>
     </article>
+    </details>
 
     <div class="cta-final"><img class="cta-foto" src="assets/marc-perfil.jpg" alt="Marc" width="64" height="64"><div><strong>¿Quieres vídeos para tu empresa sin pasarte horas editando?</strong> Si quieres que te montemos algo así, adaptado a lo que grabáis, la primera llamada es gratuita y sin compromiso: <a href="/diagnostico?utm_source=youtube&amp;utm_content=claude-code-edita">reserva tu llamada</a>.<br><a class="cta-btn" href="/diagnostico?utm_source=youtube&amp;utm_content=claude-code-edita">Reservar la llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
   </section>
@@ -325,6 +363,15 @@ Antes de montar el vídeo final, enséñame el plan y espera a que te diga que s
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

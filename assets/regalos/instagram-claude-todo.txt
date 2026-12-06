@@ -1,0 +1,15 @@
+Hola. Quiero analizar mis reels de Instagram y saber qué publicar. Abajo tienes 2 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · Qué está fallando
+Eres un analista de contenido. Te paso las estadísticas de mis reels de la última semana.
+1. Ordénalos de mejor a peor por visualizaciones y tiempo medio visto.
+2. Dime qué tienen en común los 2 mejores y los 2 peores (tema, gancho, duración).
+3. Dame 3 cambios concretos para los próximos reels.
+Solo con estos datos: no inventes nada.
+
+PROMPT 2 · La semana que viene
+Con lo que hemos visto, propón 5 ideas de reels para la semana que viene que repitan lo que mejor ha funcionado. Para cada una: el gancho en una frase y la duración.

@@ -1,0 +1,35 @@
+Hola. Quiero que me ayudes con tareas del trabajo. Te paso 10 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+PROMPT 1 · Tu currículum para una oferta
+Aquí está mi currículum: [PÉGALO]. Y esta es la oferta: [PÉGALA]. Rehaz el currículum para este puesto: destaca lo que piden, quita lo que sobra y no inventes nada.
+
+PROMPT 2 · Un documento largo, en 5 líneas
+Resume este documento en 5 líneas y dime qué decisiones me toca tomar: [PEGA EL TEXTO O SUBE EL PDF].
+
+PROMPT 3 · Contestar un correo
+Contesta a este correo diciendo [LO QUE QUIERES DECIR], en tono cercano y en menos de 100 palabras: [PEGA EL CORREO].
+
+PROMPT 4 · Ordenar una tabla
+Aquí tienes estos datos desordenados: [PÉGALOS]. Ordénalos en una tabla con columnas claras y dime qué 3 cosas destacan.
+
+PROMPT 5 · Preparar una reunión
+Mañana tengo una reunión sobre [TEMA] con [QUIÉN]. Te paso lo que sé: [NOTAS]. Hazme la lista de puntos, las preguntas que me pueden hacer y qué responder.
+
+PROMPT 6 · Un plan de la semana
+Estas son mis tareas y mis citas de la semana: [LISTA]. Organízamelas por días, con lo importante por la mañana y huecos libres para imprevistos.
+
+PROMPT 7 · Revisar un texto
+Revisa este texto: corrige errores, quita lo que sobra y hazlo más claro, sin cambiar lo que quiero decir. Al final, dime qué has cambiado: [TEXTO].
+
+PROMPT 8 · Comparar opciones
+Estoy dudando entre [OPCIÓN A] y [OPCIÓN B] para [PARA QUÉ]. Hazme una tabla con pros, contras y coste, y dime cuál elegirías tú y por qué.
+
+PROMPT 9 · De notas a documento
+Estas son mis notas desordenadas: [NOTAS]. Conviértelas en un documento limpio con títulos, que se pueda mandar a otra persona.
+
+PROMPT 10 · Aprender haciendo
+Quiero hacer [TAREA] y no sé por dónde empezar. No me lo expliques: hazlo tú con estos datos [DATOS] y luego dime en 3 pasos cómo lo has hecho.

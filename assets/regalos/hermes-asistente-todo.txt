@@ -1,0 +1,27 @@
+Hola. Quiero probar estos encargos con mi asistente. Te paso 5 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+ENCARGO 1 · Preparar una llamada a un cliente
+Investiga la empresa [nombre], su web es [web].
+Dime en cinco líneas a qué se dedica y qué tareas de oficina podría ahorrarse con automatización.
+Y dame tres preguntas para hacerle cuando les llame.
+
+ENCARGO 2 · Tu resumen de cada mañana
+De lunes a viernes, a las 8:00, mándame un resumen corto con lo que te he ido apuntando el día anterior y lo que tengo pendiente para hoy.
+
+ENCARGO 3 · Apuntar sin parar lo que estás haciendo
+Apunta esto como pendiente: [lo que se te acaba de ocurrir; por ejemplo: pedir presupuesto de gasoil al proveedor nuevo].
+Y el [día] a las [hora] recuérdamelo.
+
+ENCARGO 4 · Comparar proveedores o herramientas
+Busca [tres] opciones de [lo que necesitas; por ejemplo: software de control horario para una empresa de 8 personas].
+Hazme una tabla con el precio, lo bueno, lo malo y para quién es cada una.
+Dime de dónde sacas cada dato y de qué fecha es, porque los precios cambian.
+
+ENCARGO 5 · Un borrador de email
+Escríbeme un borrador de email para [cliente] sobre [tema; por ejemplo: un retraso de dos días en la entrega por la lluvia].
+Tono cercano y profesional, máximo 8 líneas.
+No lo envíes: pásamelo a mí para revisarlo.

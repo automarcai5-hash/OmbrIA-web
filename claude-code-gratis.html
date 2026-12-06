@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,79 @@
     <span class="eyebrow">Tu guía</span>
     <h2 id="prompts-titulo">Aquí la tienes</h2>
     <p>Cómo lo monté en el vídeo. Claude Code (el programa) es gratis; lo que cambiamos es el cerebro: un modelo gratis en la nube con OpenRouter, o uno en tu ordenador con Ollama.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude o ChatGPT en otra pestaña.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Te guía paso a paso: haz lo que te dice y contéstale «hecho».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude o ChatGPT</button></div>
+    <pre id="todo" hidden>Hola. Quiero usar Claude Code gratis con OpenRouter o con Ollama en Windows. Abajo tienes los pasos y los comandos de una guía. Guíame tú:
+- Dime un paso cada vez: qué hago, dónde lo escribo y qué debería ver.
+- Espera a que te diga «hecho» o te cuente qué ha salido antes de seguir.
+- Si algo falla, ayúdame a arreglarlo con lo que te pegue.
+- Nunca me pidas mis claves: donde pone TU-CLAVE, la pongo yo en mi ordenador.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · Que Claude Code hable con OpenRouter
+$env:ANTHROPIC_BASE_URL = "https://openrouter.ai/api"
+
+PASO 2 · Tu clave
+$env:ANTHROPIC_AUTH_TOKEN = "TU-CLAVE"
+
+PASO 3 · Esta se deja vacía
+$env:ANTHROPIC_API_KEY = ""
+
+PASO 4 · Ajustes aparte, para no tocar tu cuenta
+$env:CLAUDE_CONFIG_DIR = "$HOME\.claude-gratis"
+
+PASO 5 · Abrir Claude Code con el modelo gratis
+claude --model nvidia/nemotron-3-ultra-550b-a55b:free
+
+UNA SOLA VEZ · Guardar la clave en Windows
+[Environment]::SetEnvironmentVariable("OPENROUTER_API_KEY", "TU-CLAVE", "User")
+
+SCRIPT · claude-gratis.ps1
+param([ValidateSet("nube", "ordenador")][string]$Modo = "nube", [string]$Modelo = "")
+$env:CLAUDE_CONFIG_DIR = Join-Path $env:USERPROFILE ".claude-gratis"   # ajustes aparte: tu cuenta queda intacta
+$env:ANTHROPIC_API_KEY = ""
+if ($Modo -eq "nube") {
+    $env:ANTHROPIC_BASE_URL = "https://openrouter.ai/api"
+    $env:ANTHROPIC_AUTH_TOKEN = [Environment]::GetEnvironmentVariable("OPENROUTER_API_KEY", "User")
+    if (-not $Modelo) { $Modelo = "nvidia/nemotron-3-ultra-550b-a55b:free" }
+} else {
+    $env:ANTHROPIC_BASE_URL = "http://localhost:11434"
+    $env:ANTHROPIC_AUTH_TOKEN = "ollama"
+    if (-not $Modelo) { $Modelo = "qwen3:8b" }
+}
+$env:ANTHROPIC_MODEL = $Modelo
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL = $Modelo
+$env:ANTHROPIC_DEFAULT_HAIKU_MODEL = $Modelo
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL = $Modelo
+claude --model $Modelo @args
+
+AJUSTES · .claude/settings.json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+    "ANTHROPIC_AUTH_TOKEN": "TU-CLAVE",
+    "ANTHROPIC_API_KEY": "",
+    "ANTHROPIC_MODEL": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  }
+}
+
+OLLAMA · Abrir Claude Code con un modelo de tu ordenador
+ollama launch claude --model qwen3:4b-instruct
+
+SI DICE QUE TU MENSAJE ESTÁ VACÍO · Más memoria de contexto (una vez)
+[Environment]::SetEnvironmentVariable("OLLAMA_CONTEXT_LENGTH", "32768", "User")
+
+PRUEBA · El pedido del vídeo (para comparar)
+Hazme una web de una sola página para una cafetería inventada que se llama «Café del Bosque». Todo en un único archivo index.html, con el estilo dentro. Que tenga: una cabecera con el nombre y una frase bonita, la carta con seis productos y sus precios, el horario, y un botón «Reservar mesa» que abra un formulario sencillo. Que se vea bien en el móvil.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/claude-code-gratis-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver la guía completa</summary>
 
     <!-- VIDEO: cuando el vídeo esté publicado, poner aquí su id (ver PENDIENTE-SUBIR.md) -->
     <h3>1 · Tu clave gratis de OpenRouter</h3>
@@ -309,6 +389,7 @@ claude --model $Modelo @args</pre>
       <div class="prompt-head"><div><span class="tag">PRUEBA</span><h3>El pedido del vídeo (para comparar)</h3></div><button class="copiar" type="button" data-target="p11">Copiar</button></div>
       <pre id="p11">Hazme una web de una sola página para una cafetería inventada que se llama «Café del Bosque». Todo en un único archivo index.html, con el estilo dentro. Que tenga: una cabecera con el nombre y una frase bonita, la carta con seis productos y sus precios, el horario, y un botón «Reservar mesa» que abra un formulario sencillo. Que se vea bien en el móvil.</pre>
     </article>
+    </details>
     <div class="ok-no">
       <div><h3>Trucos</h3><ul><li>Lo pesado, a tu plan de pago; lo pequeño, a lo gratis</li><li>Pídeselo paso a paso: una cosa, revisas y la siguiente</li><li>Si un modelo da errores, cambia a otro</li><li>Ten las dos ventanas abiertas</li><li>Dale contexto: un archivo que explique el proyecto</li></ul></div>
       <div><h3>Lo que nadie te cuenta</h3><ul><li>Los gratis tienen límite: unas 50 peticiones al día</li><li>En la nube, tu código sale de tu ordenador: nada privado</li><li>Claude Code está pensado para los modelos de Claude: con otros, a veces se lía</li><li>Lo de tu ordenador necesita un ordenador potente</li></ul></div>
@@ -381,6 +462,15 @@ claude --model $Modelo @args</pre>
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

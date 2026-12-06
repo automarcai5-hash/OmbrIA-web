@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,52 @@
     <span class="eyebrow">Tu regalo</span>
     <h2 id="prompts-titulo">Aquí lo tienes</h2>
     <p>Cada prompt lleva un hueco [ENTRE CORCHETES] para tu material. Cuanto más le das, mejor lo hace.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre ChatGPT o Claude.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Te enseña la lista y te pregunta cuál quieres. Elige y listo.</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para ChatGPT o Claude</button></div>
+    <pre id="todo" hidden>Hola. Quiero que me ayudes con tareas del trabajo. Te paso 10 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+PROMPT 1 · Tu currículum para una oferta
+Aquí está mi currículum: [PÉGALO]. Y esta es la oferta: [PÉGALA]. Rehaz el currículum para este puesto: destaca lo que piden, quita lo que sobra y no inventes nada.
+
+PROMPT 2 · Un documento largo, en 5 líneas
+Resume este documento en 5 líneas y dime qué decisiones me toca tomar: [PEGA EL TEXTO O SUBE EL PDF].
+
+PROMPT 3 · Contestar un correo
+Contesta a este correo diciendo [LO QUE QUIERES DECIR], en tono cercano y en menos de 100 palabras: [PEGA EL CORREO].
+
+PROMPT 4 · Ordenar una tabla
+Aquí tienes estos datos desordenados: [PÉGALOS]. Ordénalos en una tabla con columnas claras y dime qué 3 cosas destacan.
+
+PROMPT 5 · Preparar una reunión
+Mañana tengo una reunión sobre [TEMA] con [QUIÉN]. Te paso lo que sé: [NOTAS]. Hazme la lista de puntos, las preguntas que me pueden hacer y qué responder.
+
+PROMPT 6 · Un plan de la semana
+Estas son mis tareas y mis citas de la semana: [LISTA]. Organízamelas por días, con lo importante por la mañana y huecos libres para imprevistos.
+
+PROMPT 7 · Revisar un texto
+Revisa este texto: corrige errores, quita lo que sobra y hazlo más claro, sin cambiar lo que quiero decir. Al final, dime qué has cambiado: [TEXTO].
+
+PROMPT 8 · Comparar opciones
+Estoy dudando entre [OPCIÓN A] y [OPCIÓN B] para [PARA QUÉ]. Hazme una tabla con pros, contras y coste, y dime cuál elegirías tú y por qué.
+
+PROMPT 9 · De notas a documento
+Estas son mis notas desordenadas: [NOTAS]. Conviértelas en un documento limpio con títulos, que se pueda mandar a otra persona.
+
+PROMPT 10 · Aprender haciendo
+Quiero hacer [TAREA] y no sé por dónde empezar. No me lo expliques: hazlo tú con estos datos [DATOS] y luego dime en 3 pasos cómo lo has hecho.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/prompts-trabajo-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
 
     <article class="prompt">
       <div class="prompt-head"><div><span class="tag">PROMPT 1</span><h3>Tu currículum para una oferta</h3></div><button class="copiar" type="button" data-target="p1">Copiar</button></div>
@@ -257,6 +310,7 @@
       <div class="prompt-head"><div><span class="tag">PROMPT 10</span><h3>Aprender haciendo</h3></div><button class="copiar" type="button" data-target="p10">Copiar</button></div>
       <pre id="p10">Quiero hacer [TAREA] y no sé por dónde empezar. No me lo expliques: hazlo tú con estos datos [DATOS] y luego dime en 3 pasos cómo lo has hecho.</pre>
     </article>
+    </details>
     <div class="ok-no">
       <div><h3>Para qué sirven</h3><ul><li>Pasar de «cómo se hace» a «ya está hecho»</li><li>Ahorrar el rato de empezar desde cero</li><li>Funciona en Claude, ChatGPT y Gemini</li></ul></div>
       <div><h3>Ten en cuenta</h3><ul><li>Revisa siempre lo que te devuelve</li><li>Si no le das el dato, se lo puede inventar</li><li>No pegues contraseñas ni datos sensibles</li></ul></div>
@@ -330,6 +384,15 @@
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

@@ -1,0 +1,42 @@
+Hola. Quiero recrear una herramienta de código abierto a mi medida con Claude Code y REA. Abajo tienes 4 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · Comprobar la licencia
+Quiero estudiar cómo funciona [nombre de la app], que es de código abierto ([enlace a su GitHub]), para hacerme una herramienta propia para mi empresa.
+
+Antes de analizar nada:
+1. Lee su licencia y explícame en palabras sencillas qué me permite y qué no.
+2. Dime si puedo estudiarla para inspirarme y crear mi propia herramienta.
+3. Si hay cualquier duda, para y dímelo.
+
+No copies código de la app en ningún momento.
+
+PROMPT 2 · Entender cómo funciona (con REA)
+Analiza con REA cómo funciona [la parte que te interesa; por ejemplo: el control de tiempo, cómo se inician y paran los temporizadores y cómo se guardan las horas] en [nombre de la app].
+
+Enséñame las pruebas de cada conclusión y dime claramente lo que todavía no sabes.
+Al final, resúmeme en una lista qué hace esa parte de la app, como si se lo explicaras a alguien que no programa.
+
+PROMPT 3 · Crear tu herramienta a medida
+Con lo que has aprendido, créame una herramienta propia, escrita desde cero (sin copiar código ni diseño de la otra app).
+
+Mi empresa: [qué hacéis y cuántos sois]
+Quién la va a usar: [por ejemplo: una cuadrilla de 6 personas desde el móvil]
+Qué tiene que hacer: [por ejemplo: cada trabajador apunta sus horas por trabajo y zona, y al final del día sale un resumen]
+Lo que NO necesito: [lo que te sobra de la app original]
+
+Que sea sencilla, que funcione en el móvil y que guarde los datos en el propio dispositivo.
+Cuando la tengas, explícame cómo probarla.
+
+PROMPT 4 · Adaptarla a tu forma de trabajar
+Ahora adapta la herramienta:
+1. [El cambio que necesites; por ejemplo: añade un botón para exportar el resumen a Excel]
+2. [Otro cambio; por ejemplo: añade el campo «máquina utilizada»]
+
+Después revísala conmigo:
+- Que no haya claves ni datos personales escritos en el código.
+- Que funcione con datos inventados de principio a fin.
+- Una lista de lo que tengo que comprobar yo antes de que la use mi equipo.

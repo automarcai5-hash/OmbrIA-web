@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,42 @@
     <span class="eyebrow">Tu regalo</span>
     <h2 id="prompts-titulo">Aquí lo tienes</h2>
     <p>Lo que hice con ombria.es, en orden. Funciona con Claude Code y también, para probar, con Claude en el navegador.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Cuando acabe cada paso, míralo y escríbele «sigue».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude</button></div>
+    <pre id="todo" hidden>Hola. Quiero hacer la web de mi negocio. Abajo tienes 5 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · El encargo
+Vamos a hacer la web de mi negocio. Te paso mi logo, mis colores, un documento con lo que hago y 3 webs que me gustan.
+Antes de escribir nada, hazme las preguntas que necesites (máximo 8) para entenderlo bien.
+
+PROMPT 2 · El diseño
+Diseña la página de inicio en un solo archivo HTML, que se vea perfecta en el móvil.
+Estilo: moderno, limpio y con mis colores. Nada de plantillas genéricas.
+Secciones: lo que hago en una frase, a quién ayudo, 3 servicios, por qué yo, y contacto.
+
+PROMPT 3 · Los textos
+Reescribe todos los textos de la web: frases cortas, sin tecnicismos y hablando del problema del cliente, no de mí.
+Cada título, máximo 8 palabras. No inventes clientes, cifras ni opiniones.
+
+PROMPT 4 · El formulario de contacto
+Añade un formulario de contacto con nombre, email y mensaje, la casilla de aceptar la política de privacidad y un aviso cuando se envía.
+Dime qué opciones tengo para recibir los mensajes en mi correo sin montar un servidor.
+
+PROMPT 5 · La revisión final
+Revisa la web como si fueras un cliente que entra desde el móvil: qué no se entiende, qué sobra, qué tarda en cargar y qué falta para que me escriba. Corrígelo.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/web-claude-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
 
     <h3>1 · Prepara el material</h3>
     <ol class="pasos">
@@ -250,6 +293,7 @@ Dime qué opciones tengo para recibir los mensajes en mi correo sin montar un se
       <div class="prompt-head"><div><span class="tag">PROMPT 5</span><h3>La revisión final</h3></div><button class="copiar" type="button" data-target="p5">Copiar</button></div>
       <pre id="p5">Revisa la web como si fueras un cliente que entra desde el móvil: qué no se entiende, qué sobra, qué tarda en cargar y qué falta para que me escriba. Corrígelo.</pre>
     </article>
+    </details>
     <h3>3 · Publícala</h3>
     <ol class="pasos">
       <li><span>Para empezar gratis: <strong>Vercel</strong> o <strong>Netlify</strong> (subes la carpeta y te dan un enlace). Yo uso Vercel.</span></li>
@@ -328,6 +372,15 @@ Dime qué opciones tengo para recibir los mensajes en mi correo sin montar un se
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

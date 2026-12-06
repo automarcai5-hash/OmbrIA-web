@@ -1,0 +1,16 @@
+Hola. Quiero instalar las skills de Anthropic en Claude Code y crear la mía. Abajo tienes los pasos y los comandos de una guía. Guíame tú:
+- Dime un paso cada vez: qué hago, dónde lo escribo y qué debería ver.
+- Espera a que te diga «hecho» o te cuente qué ha salido antes de seguir.
+- Si algo falla, ayúdame a arreglarlo con lo que te pegue.
+- Nunca me pidas mis claves: donde pone TU-CLAVE, la pongo yo en mi ordenador.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · Añadir la tienda de skills
+/plugin marketplace add anthropics/skills
+
+PASO 2 · Instalar las skills
+/plugin
+(ve a «Discover», busca document-skills e instálalo para tu usuario)
+
+PROMPT · Crear una skill
+Usa la skill skill-creator de Anthropic para crear una skill que [lo que quieres que haga]. Siempre igual: [la estructura, en orden]. Tono [cómo]. Guárdala en mi carpeta de usuario para tenerla en todos los proyectos.

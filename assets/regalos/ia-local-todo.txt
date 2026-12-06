@@ -1,0 +1,23 @@
+Hola. Quiero probar estos encargos con mi IA local. Te paso 5 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+ENCARGO 1 · Resumir un documento
+(Pega primero el documento entero y debajo esto)
+Resume este contrato en 5 líneas cortas: precio, duración, qué incluye, penalizaciones y cómo se cancela.
+
+ENCARGO 2 · Lo que se te escapa
+Dime en 3 frases cortas qué 2 cláusulas me deberían preocupar como proveedor.
+
+ENCARGO 3 · Redactar un email
+Escribe un email corto (máximo 80 palabras) al cliente para renovar el contrato con una subida del 3 %, en tono cercano.
+
+ENCARGO 4 · Clasificar correos
+(Pega varios emails seguidos y debajo esto)
+Clasifica cada email en: urgente, presupuesto, queja o informativo. Devuélvelo como una lista con el asunto y la categoría.
+
+ENCARGO 5 · Quitar datos personales
+(Pega el texto y debajo esto)
+Reescribe este texto cambiando nombres, teléfonos, emails, DNI y direcciones por [NOMBRE], [TELÉFONO], [EMAIL], [DNI] y [DIRECCIÓN]. No cambies nada más.

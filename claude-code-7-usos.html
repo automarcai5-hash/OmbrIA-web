@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,58 @@
     <span class="eyebrow">Tus prompts</span>
     <h2 id="prompts-titulo">Aquí los tienes</h2>
     <p>Cada prompt es el primer mensaje para empezar esa cosa. Ábrelo en una carpeta nueva para cada proyecto y ve pidiendo cambios con tus palabras: así lo hago yo.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude Code.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Te enseña la lista y te pregunta cuál quieres. Elige y listo.</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude Code</button></div>
+    <pre id="todo" hidden>Hola. Quiero probar los 7 usos de Claude Code del vídeo de Marc. Te paso 10 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+1 · VÍDEOS · Que te edite los vídeos
+Quiero que me ayudes a editar mis vídeos. Te paso una grabación en bruto (vídeo.mp4). Hazme un programa en Python con ffmpeg que: 1) transcriba lo que digo con tiempos por palabra; 2) quite los silencios largos y las frases que repito, dejando un poco de aire para no comerse palabras; 3) ponga subtítulos; 4) añada música de fondo baja. Antes de hacerlo, explícame el plan. Después, enséñame una lista de los cortes para revisarlos.
+
+2 · TELEPROMPTER · Tu propio teleprompter
+Hazme un teleprompter para Windows en Python: una ventana pequeña siempre encima de todo, con el texto de un archivo, que baje sola mientras hablo. Que no salga en las grabaciones de pantalla (que el programa de grabación no la vea). Que escuche mi voz sin internet y vaya siguiendo el texto; si me salto una frase, que se recoloque. Con atajos para pausar, ir más rápido y más lento.
+
+3 · MINIATURAS · Las miniaturas
+Hazme un programa que cree miniaturas de YouTube de 1280x720 con estas reglas fijas: máximo 3 cosas (mi cara recortada, un texto de 2 líneas cortas y un objeto o logo), los ojos bien visibles, la esquina de abajo a la derecha libre y colores con mucho contraste. Le paso mi foto, el texto y el logo, y que me saque 3 versiones distintas para hacer una prueba A/B.
+
+4 · EMPRESA · El ERP o CRM de tu empresa
+Quiero montar el sistema de gestión de mi empresa en Airtable y n8n. Ayúdame paso a paso: 1) diseña las tablas (clientes, de dónde vienen, seguimientos, ventas y tareas); 2) dime cómo crearlas en Airtable; 3) hazme la automatización de n8n que guarde cada cliente nuevo con su origen y me avise de los seguimientos del día. Pregúntame lo que necesites de mi negocio antes de empezar.
+
+5 · REGALOS · Páginas de regalo
+Hazme una página web de una sola página para regalar un recurso (una plantilla o unos prompts): título, qué incluye, un formulario con nombre y email, la casilla de privacidad y, al enviarlo, que se vea el recurso. Que el formulario mande los datos a mi webhook de n8n junto con de dónde viene la persona (los parámetros utm de la URL). Diseño oscuro y moderno, que se vea bien en el móvil.
+
+6 · IDEAS · Buscador de ideas para vídeos
+Hazme un programa en Python que use la API de datos de YouTube (mi clave está en la variable de entorno YOUTUBE_API_KEY, nunca la escribas en el código) para encontrar, en una lista de canales, los vídeos que han tenido muchas más visitas de lo normal en ese canal (comparado con su mediana). Que me saque un informe ordenado con el título, las visitas y cuántas veces lo normal.
+
+7 · REELS · Que te monte los reels
+Te paso los vídeos de un reel grabado con el móvil (varias tomas). Júntamelos en un vídeo vertical: quita las tomas malas y los silencios, limpia la voz, pon subtítulos grandes y una portada con mi foto y el título. Luego, cuando te pase las estadísticas del reel, apunta en un archivo aprendizajes.md qué ha funcionado, y léelo siempre antes de montar el siguiente.
+
+TRUCO 1 · Tus reglas en un archivo (CLAUDE.md)
+Créame en esta carpeta un archivo CLAUDE.md con mis reglas para que las leas siempre al empezar:
+- Escribe en español, con frases cortas y sin tecnicismos.
+- Mis colores: (pon los tuyos).
+- Antes de hacer algo grande, explícame el plan.
+- Nunca inventes datos ni cifras.
+- Nunca escribas contraseñas ni claves en los archivos.
+- (Añade aquí lo que no quieres nunca.)
+
+TRUCO 2 · Primero, el plan
+Antes de tocar nada, explícame en una lista corta qué vas a hacer, qué archivos vas a crear o cambiar y qué podría salir mal. Espera a que te diga «adelante».
+
+TRUCO 3 · Lo que sale bien, guárdalo como skill
+Esto ha salido muy bien. Guárdalo como una skill (una receta) para que la próxima vez lo hagas igual: los pasos, las reglas y los errores que hemos corregido hoy.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/claude-code-7-usos-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
 
     <!-- VIDEO: cuando el vídeo esté publicado, poner aquí su id (ver PENDIENTE-SUBIR-YT15-YT16.md) -->
     <h3>Las 7 cosas</h3>
@@ -266,6 +325,7 @@
       <div class="prompt-head"><div><span class="tag">TRUCO 3</span><h3>Lo que sale bien, guárdalo como skill</h3></div><button class="copiar" type="button" data-target="p10">Copiar</button></div>
       <pre id="p10">Esto ha salido muy bien. Guárdalo como una skill (una receta) para que la próxima vez lo hagas igual: los pasos, las reglas y los errores que hemos corregido hoy.</pre>
     </article>
+    </details>
     <h3>Cómo empezar</h3>
     <p>1) Instala Claude Code. 2) Crea una carpeta para un proyecto pequeño. 3) Pídele <strong>una sola cosa</strong> que te quite trabajo esta semana. Solo una.</p>
     <div class="ok-no">
@@ -340,6 +400,15 @@
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

@@ -1,0 +1,14 @@
+Hola. Quiero sacarle más partido a Claude con lo que sabe de mí. Te paso 3 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+PROMPT 1 · Lo que más repito
+Por lo que hemos hablado últimamente, ¿qué tareas te pido una y otra vez? Dime 3 que podría convertir en una skill o una plantilla para no explicártelas cada vez.
+
+PROMPT 2 · Lo que no aprovecho
+Por cómo te uso, ¿qué 3 cosas que sabes hacer no te estoy pidiendo y me ahorrarían tiempo?
+
+PROMPT 3 · Mi ficha
+Hazme una ficha corta sobre mí (a qué me dedico, cómo escribo y qué te pido más) para pegarla al empezar cada conversación.

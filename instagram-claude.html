@@ -175,6 +175,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -217,6 +224,32 @@
     <span class="eyebrow">Tu regalo</span>
     <h2 id="prompts-titulo">Aquí lo tienes</h2>
     <p>Así lo hago yo con mis reels. Empieza por la forma fácil: si te engancha, pasa a la completa.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Cuando acabe cada paso, míralo y escríbele «sigue».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude</button></div>
+    <pre id="todo" hidden>Hola. Quiero analizar mis reels de Instagram y saber qué publicar. Abajo tienes 2 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · Qué está fallando
+Eres un analista de contenido. Te paso las estadísticas de mis reels de la última semana.
+1. Ordénalos de mejor a peor por visualizaciones y tiempo medio visto.
+2. Dime qué tienen en común los 2 mejores y los 2 peores (tema, gancho, duración).
+3. Dame 3 cambios concretos para los próximos reels.
+Solo con estos datos: no inventes nada.
+
+PROMPT 2 · La semana que viene
+Con lo que hemos visto, propón 5 ideas de reels para la semana que viene que repitan lo que mejor ha funcionado. Para cada una: el gancho en una frase y la duración.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/instagram-claude-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
 
     <h3>1 · La forma fácil (sin programar)</h3>
     <ol class="pasos">
@@ -244,6 +277,7 @@ Solo con estos datos: no inventes nada.</pre>
       <div class="prompt-head"><div><span class="tag">PROMPT 2</span><h3>La semana que viene</h3></div><button class="copiar" type="button" data-target="p2">Copiar</button></div>
       <pre id="p2">Con lo que hemos visto, propón 5 ideas de reels para la semana que viene que repitan lo que mejor ha funcionado. Para cada una: el gancho en una frase y la duración.</pre>
     </article>
+    </details>
     <div class="ok-no">
       <div><h3>Para lo que va bien</h3><ul><li>Ver qué temas y ganchos funcionan</li><li>Decidir la duración de tus reels</li><li>No depender de la intuición</li></ul></div>
       <div><h3>Lo que nadie te cuenta</h3><ul><li>Con menos de 15–20 reels son pistas, no verdades</li><li>La retención se mira con captura</li><li>Un reel se valora a los 2–3 días, no antes</li></ul></div>
@@ -317,6 +351,15 @@ Solo con estos datos: no inventes nada.</pre>
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

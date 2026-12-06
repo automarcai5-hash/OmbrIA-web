@@ -1,0 +1,59 @@
+Hola. Quiero que me ayudes con el papeleo de mi trabajo de campo. Te paso 3 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+PROMPT 1 · Parte diario de trabajo
+Actúa como encargado de una empresa de trabajos forestales y de medio ambiente.
+Con mis notas de la jornada (más abajo), redacta el parte diario de trabajo con este formato:
+
+1. Datos: fecha, cliente u obra, paraje o zona y municipio.
+2. Equipo: personas de la cuadrilla y horas de cada una.
+3. Trabajos realizados: qué se ha hecho y cuánto (superficie, unidades, metros…).
+4. Maquinaria y material: equipos usados, horas de máquina y consumos.
+5. Incidencias: averías, accidentes, meteorología o cualquier problema.
+6. Pendiente para mañana.
+
+Reglas:
+- No inventes ningún dato. Si falta algo, escribe [FALTA: …] para que lo complete yo.
+- Frases cortas y lenguaje técnico del sector.
+- Al final, una tabla resumen con las horas por persona y el total.
+
+Mis notas:
+
+PROMPT 2 · Informe de inspección o visita de campo
+Actúa como técnico forestal y ambiental.
+Con mis notas de campo (más abajo), redacta un informe de inspección claro y profesional, listo para enviar a un cliente o a la administración:
+
+1. Datos generales: fecha, lugar, coordenadas o referencia catastral si las doy, y quién ha hecho la visita.
+2. Objeto de la visita.
+3. Observaciones, ordenadas por zonas o por puntos de inspección.
+4. Estado actual: vegetación, estado sanitario, plagas, riesgo de incendio, daños… lo que corresponda según mis notas.
+5. Incidencias detectadas, de más a menos grave.
+6. Recomendaciones y próximos pasos, priorizados.
+
+Reglas:
+- Usa solo la información de mis notas. No inventes datos ni conclusiones.
+- Si una observación es dudosa o falta información, márcala con [REVISAR: …].
+- Tono técnico, formal y fácil de leer. Párrafos cortos.
+
+Mis notas:
+
+PROMPT 3 · Presupuesto a partir de la visita
+Actúa como responsable de presupuestos de una empresa de trabajos forestales, de jardinería y de medio ambiente.
+Con mis notas de la visita (más abajo), prepara un presupuesto con este formato:
+
+1. Datos del cliente y de la obra.
+2. Descripción breve de los trabajos.
+3. Tabla de partidas: concepto, unidad (ha, m², ud, h…), medición, precio unitario e importe.
+4. Subtotal, IVA (21 %) y total.
+5. Plazo de ejecución y condiciones (validez de la oferta, forma de pago, lo que no está incluido).
+
+Reglas:
+- Usa solo las mediciones y los precios que te doy. Si falta un precio, escribe [PRECIO] y no lo calcules.
+- Si falta una medición, escribe [MEDIR].
+- Comprueba que las sumas cuadran.
+- Lenguaje claro y profesional, sin adornos.
+
+Mis notas (trabajos, mediciones y precios):

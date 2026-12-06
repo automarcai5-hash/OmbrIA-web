@@ -1,0 +1,62 @@
+Hola. Quiero usar Claude Code gratis con OpenRouter o con Ollama en Windows. Abajo tienes los pasos y los comandos de una guía. Guíame tú:
+- Dime un paso cada vez: qué hago, dónde lo escribo y qué debería ver.
+- Espera a que te diga «hecho» o te cuente qué ha salido antes de seguir.
+- Si algo falla, ayúdame a arreglarlo con lo que te pegue.
+- Nunca me pidas mis claves: donde pone TU-CLAVE, la pongo yo en mi ordenador.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · Que Claude Code hable con OpenRouter
+$env:ANTHROPIC_BASE_URL = "https://openrouter.ai/api"
+
+PASO 2 · Tu clave
+$env:ANTHROPIC_AUTH_TOKEN = "TU-CLAVE"
+
+PASO 3 · Esta se deja vacía
+$env:ANTHROPIC_API_KEY = ""
+
+PASO 4 · Ajustes aparte, para no tocar tu cuenta
+$env:CLAUDE_CONFIG_DIR = "$HOME\.claude-gratis"
+
+PASO 5 · Abrir Claude Code con el modelo gratis
+claude --model nvidia/nemotron-3-ultra-550b-a55b:free
+
+UNA SOLA VEZ · Guardar la clave en Windows
+[Environment]::SetEnvironmentVariable("OPENROUTER_API_KEY", "TU-CLAVE", "User")
+
+SCRIPT · claude-gratis.ps1
+param([ValidateSet("nube", "ordenador")][string]$Modo = "nube", [string]$Modelo = "")
+$env:CLAUDE_CONFIG_DIR = Join-Path $env:USERPROFILE ".claude-gratis"   # ajustes aparte: tu cuenta queda intacta
+$env:ANTHROPIC_API_KEY = ""
+if ($Modo -eq "nube") {
+    $env:ANTHROPIC_BASE_URL = "https://openrouter.ai/api"
+    $env:ANTHROPIC_AUTH_TOKEN = [Environment]::GetEnvironmentVariable("OPENROUTER_API_KEY", "User")
+    if (-not $Modelo) { $Modelo = "nvidia/nemotron-3-ultra-550b-a55b:free" }
+} else {
+    $env:ANTHROPIC_BASE_URL = "http://localhost:11434"
+    $env:ANTHROPIC_AUTH_TOKEN = "ollama"
+    if (-not $Modelo) { $Modelo = "qwen3:8b" }
+}
+$env:ANTHROPIC_MODEL = $Modelo
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL = $Modelo
+$env:ANTHROPIC_DEFAULT_HAIKU_MODEL = $Modelo
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL = $Modelo
+claude --model $Modelo @args
+
+AJUSTES · .claude/settings.json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+    "ANTHROPIC_AUTH_TOKEN": "TU-CLAVE",
+    "ANTHROPIC_API_KEY": "",
+    "ANTHROPIC_MODEL": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  }
+}
+
+OLLAMA · Abrir Claude Code con un modelo de tu ordenador
+ollama launch claude --model qwen3:4b-instruct
+
+SI DICE QUE TU MENSAJE ESTÁ VACÍO · Más memoria de contexto (una vez)
+[Environment]::SetEnvironmentVariable("OLLAMA_CONTEXT_LENGTH", "32768", "User")
+
+PRUEBA · El pedido del vídeo (para comparar)
+Hazme una web de una sola página para una cafetería inventada que se llama «Café del Bosque». Todo en un único archivo index.html, con el estilo dentro. Que tenga: una cabecera con el nombre y una frase bonita, la carta con seis productos y sus precios, el horario, y un botón «Reservar mesa» que abra un formulario sencillo. Que se vea bien en el móvil.

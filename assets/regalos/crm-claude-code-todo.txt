@@ -1,0 +1,55 @@
+Hola. Quiero montar el CRM de mi empresa en Airtable con n8n. Abajo tienes 4 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · Arranque y base de datos en Airtable
+Quiero montar el CRM de mi empresa en Airtable y quiero que lo construyas tú, paso a paso.
+
+Mi empresa: [qué hacéis, a quién vendéis y cuántos sois]
+Cómo me llegan los clientes hoy: [web, llamadas, redes, boca a boca…]
+Qué se me escapa ahora: [por ejemplo: se me olvida volver a llamar a los interesados]
+
+Antes de crear nada:
+1. Hazme las preguntas que necesites (máximo 10) para entender cómo vendo.
+2. Propónme las tablas y sus campos. Como punto de partida: Leads, Fuentes (de dónde viene cada lead), Interacciones (llamadas, emails, reuniones), Clientes, Servicios y Tareas.
+3. Espera a que te diga «adelante».
+
+Cuando lo apruebe, crea la base con la API de Airtable. Mi token está en la variable de entorno AIRTABLE_TOKEN.
+
+Reglas:
+- Nunca escribas el token ni ninguna otra clave en un archivo.
+- No borres nada sin preguntarme antes.
+- Al terminar, dame un resumen de las tablas y una lista de lo que tengo que comprobar yo.
+
+PROMPT 2 · Que los leads de tu web entren solos
+Ahora conecta el formulario de mi web con el CRM usando n8n. La URL de la API de n8n está en la variable de entorno N8N_API_URL y la clave en N8N_API_KEY.
+
+Crea un flujo que:
+1. Reciba los datos del formulario por un webhook: nombre, email, teléfono, mensaje y las UTMs (utm_source, utm_medium, utm_campaign y utm_content).
+2. Limpie los datos: el nombre con las mayúsculas bien puestas y el email en minúsculas.
+3. Busque si el email ya está en Leads. Si está, que añada una nota a su ficha. Si no, que cree el lead.
+4. Lo enlace con su Fuente según utm_source y utm_content. Si la fuente no existe, que la cree.
+5. Me avise por email de cada lead nuevo.
+
+Dentro de n8n usa credenciales de n8n, nunca claves escritas en los nodos.
+Déjalo desactivado, pruébalo con un lead inventado, enséñame el resultado y bórralo. Después dime qué tengo que poner en el formulario de mi web para que envíe los datos.
+
+PROMPT 3 · El email de seguimientos del día
+Si no existen, añade a Leads los campos «Estado» (Nuevo, Contactado, Reunión, Propuesta, Ganado, Perdido) y «Próximo seguimiento» (fecha).
+
+Después crea un flujo de n8n que, de lunes a viernes a las 8:00, busque los leads con el próximo seguimiento para hoy o atrasado que no estén ganados ni perdidos, y me mande un email con la lista: nombre, empresa, teléfono, último contacto y qué toca hacer con cada uno.
+
+Si un día no hay ninguno, que no mande nada.
+Pruébalo antes de activarlo y dime cómo lo has comprobado.
+
+PROMPT 4 · Ganas un cliente y se pone todo en marcha
+Crea un flujo de n8n que cada 15 minutos busque los leads en estado «Ganado» que todavía no tengan cliente y, para cada uno:
+1. Cree el cliente en Clientes, enlazado con su lead.
+2. Cree el servicio contratado en Servicios.
+3. Cree estas tareas de arranque en Tareas: [escribe aquí tus primeros pasos con un cliente nuevo; por ejemplo: enviar el contrato, pedir accesos, reunión de arranque y primera factura].
+4. Me avise por email de que hay un cliente nuevo.
+
+Asegúrate de que nunca se crea el mismo cliente dos veces.
+Pruébalo con un lead inventado, enséñame lo que se ha creado y después bórralo todo.

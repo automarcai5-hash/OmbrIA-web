@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,59 @@
     <span class="eyebrow">Tu guía</span>
     <h2 id="prompts-titulo">Aquí tienes la guía</h2>
     <p>Primero, lo más importante: qué se puede hacer y qué no.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude Code en una carpeta vacía.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Cuando acabe cada paso, míralo y escríbele «sigue».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude Code</button></div>
+    <pre id="todo" hidden>Hola. Quiero recrear una herramienta de código abierto a mi medida con Claude Code y REA. Abajo tienes 4 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · Comprobar la licencia
+Quiero estudiar cómo funciona [nombre de la app], que es de código abierto ([enlace a su GitHub]), para hacerme una herramienta propia para mi empresa.
+
+Antes de analizar nada:
+1. Lee su licencia y explícame en palabras sencillas qué me permite y qué no.
+2. Dime si puedo estudiarla para inspirarme y crear mi propia herramienta.
+3. Si hay cualquier duda, para y dímelo.
+
+No copies código de la app en ningún momento.
+
+PROMPT 2 · Entender cómo funciona (con REA)
+Analiza con REA cómo funciona [la parte que te interesa; por ejemplo: el control de tiempo, cómo se inician y paran los temporizadores y cómo se guardan las horas] en [nombre de la app].
+
+Enséñame las pruebas de cada conclusión y dime claramente lo que todavía no sabes.
+Al final, resúmeme en una lista qué hace esa parte de la app, como si se lo explicaras a alguien que no programa.
+
+PROMPT 3 · Crear tu herramienta a medida
+Con lo que has aprendido, créame una herramienta propia, escrita desde cero (sin copiar código ni diseño de la otra app).
+
+Mi empresa: [qué hacéis y cuántos sois]
+Quién la va a usar: [por ejemplo: una cuadrilla de 6 personas desde el móvil]
+Qué tiene que hacer: [por ejemplo: cada trabajador apunta sus horas por trabajo y zona, y al final del día sale un resumen]
+Lo que NO necesito: [lo que te sobra de la app original]
+
+Que sea sencilla, que funcione en el móvil y que guarde los datos en el propio dispositivo.
+Cuando la tengas, explícame cómo probarla.
+
+PROMPT 4 · Adaptarla a tu forma de trabajar
+Ahora adapta la herramienta:
+1. [El cambio que necesites; por ejemplo: añade un botón para exportar el resumen a Excel]
+2. [Otro cambio; por ejemplo: añade el campo «máquina utilizada»]
+
+Después revísala conmigo:
+- Que no haya claves ni datos personales escritos en el código.
+- Que funcione con datos inventados de principio a fin.
+- Una lista de lo que tengo que comprobar yo antes de que la use mi equipo.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/rea-claude-code-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
     <div class="ok-no">
       <div><h3>✅ Sí</h3><ul><li>Estudiar apps tuyas o de código abierto con una licencia que lo permita.</li><li>Inspirarte en cómo funcionan.</li><li>Crear tu propia herramienta, a tu medida.</li></ul></div>
       <div><h3>❌ No</h3><ul><li>Analizar programas de pago o sin permiso.</li><li>Copiar su código, su diseño o su marca.</li><li>Saltarte una licencia. Si vas a vender lo que hagas, consúltalo antes con un abogado.</li></ul></div>
@@ -277,6 +337,7 @@ Después revísala conmigo:
 - Una lista de lo que tengo que comprobar yo antes de que la use mi equipo.
 </pre>
     </article>
+    </details>
 
     <div class="cta-final"><img class="cta-foto" src="assets/marc-perfil.jpg" alt="Marc" width="64" height="64"><div><strong>¿Quieres una herramienta a medida para tu empresa?</strong> Si prefieres que te la haga yo, adaptada a cómo trabajáis, la primera llamada es gratuita y sin compromiso: <a href="/diagnostico">reserva tu llamada</a>.<br><a class="cta-btn" href="/diagnostico">Reservar la llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
   </section>
@@ -346,6 +407,15 @@ Después revísala conmigo:
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

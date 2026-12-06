@@ -1,0 +1,14 @@
+Hola. Quiero que me escribas los correos como los escribo yo. Abajo tienes 2 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · Crea tu ficha
+Te paso 5 correos que he escrito yo. Sácame una ficha de cómo escribo: cómo saludo y me despido, la longitud, el tono, las frases que repito y lo que nunca digo. Que me sirva para que escribas como yo.
+
+PROMPT 2 · Escribe el correo
+Usa mi ficha de cómo escribo. Contesta a este correo:
+[PEGA EL CORREO]
+Lo que quiero decir: [DOS LÍNEAS]
+Máximo 120 palabras, sin inventar datos, fechas ni precios que no te haya dado.

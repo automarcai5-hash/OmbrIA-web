@@ -1,0 +1,19 @@
+Hola. Quiero que me edites un vídeo para YouTube. Abajo tienes el encargo. Hazlo así:
+- Si lleva algo entre corchetes [así], pregúntamelo antes de empezar.
+- Cuando acabes, dime en una frase qué has hecho y cómo verlo.
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT · Pedirle la edición a Claude Code
+En esta carpeta tienes las grabaciones de un vídeo para YouTube:
+- [cara.mp4]: lo que digo a cámara (el inicio y el final).
+- [pantalla.mp4]: la grabación de la pantalla, con mi explicación.
+
+Edítalo así:
+1. Transcríbelo palabra a palabra.
+2. Quita los silencios largos y, cuando repita una frase, quédate con la última toma.
+3. Comprueba que ningún corte se come una sílaba.
+4. Si en la pantalla sale algún dato privado (claves, correos, nombres de clientes), tápalo y dime dónde estaba.
+5. Avísame si digo algo que no coincide con lo que se ve en la grabación.
+6. Al final, dame la lista de cortes, los capítulos y una propuesta de descripción.
+
+Antes de montar el vídeo final, enséñame el plan y espera a que te diga que sí.

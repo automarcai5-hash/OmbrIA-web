@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,38 @@
     <span class="eyebrow">Tu detector</span>
     <h2 id="prompts-titulo">Aquí lo tienes</h2>
     <p>Puedes usar directamente la app o pedirle a Claude Code que te haga la tuya con el prompt.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude Code en una carpeta vacía.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Cuando acabe cada paso, míralo y escríbele «sigue».</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude Code</button></div>
+    <pre id="todo" hidden>Hola. Quiero un detector de morosos para las facturas de mi empresa. Abajo tienes el encargo. Hazlo así:
+- Si lleva algo entre corchetes [así], pregúntamelo antes de empezar.
+- Cuando acabes, dime en una frase qué has hecho y cómo verlo.
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT · Crear el detector de morosos
+En esta carpeta tienes facturas.csv con las facturas de 2026 de una empresa de jardinería
+(separado por punto y coma: factura, cliente, fecha_emision, fecha_vencimiento, importe_eur, fecha_pago;
+si fecha_pago está vacía, no se ha cobrado). Hoy es 2026-11-17.
+
+Créame un "Detector de morosos": una sola página web (detector-morosos.html) que funcione en mi ordenador,
+sin servidores ni internet, y que:
+1. Cargue facturas.csv (botón para elegir el archivo).
+2. Para cada cliente calcule: % de facturas pagadas tarde, días de retraso medio, deuda vencida hoy
+   y si está empeorando (últimos 3 meses frente a los anteriores).
+3. Le dé una puntuación de riesgo de 0 a 100 con un semáforo (verde, ámbar, rojo) y ordene a los clientes de peor a mejor.
+4. Al pulsar un cliente, enseñe su historial y un botón "Redactar reclamación" que escriba un email
+   educado si es ámbar y más firme si es rojo, con las facturas pendientes y sus importes.
+5. Arriba, un resumen: total vencido, cuánto se espera cobrar en los próximos 30 días teniendo en cuenta
+   lo que suele retrasarse cada cliente, y los 3 clientes que más dinero tienen pendiente.
+Diseño limpio, en español, que se lea bien en una pantalla grande para grabarlo. Explícame al final cómo calculas el riesgo.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/detector-morosos-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
 
     <h3>Opción 1 · Usar la app ya hecha</h3>
     <ol class="pasos">
@@ -247,6 +286,7 @@ sin servidores ni internet, y que:
    lo que suele retrasarse cada cliente, y los 3 clientes que más dinero tienen pendiente.
 Diseño limpio, en español, que se lea bien en una pantalla grande para grabarlo. Explícame al final cómo calculas el riesgo.</pre>
     </article>
+    </details>
 
     <div class="ok-no">
       <div><h3>Lo que hace bien</h3><ul><li>Ver quién se retrasa cada vez más</li><li>Prever cuánto vas a cobrar</li><li>Redactar la reclamación en el tono adecuado</li></ul></div>
@@ -321,6 +361,15 @@ Diseño limpio, en español, que se lea bien en una pantalla grande para grabarl
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

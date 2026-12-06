@@ -1,0 +1,21 @@
+Hola. Quiero un detector de morosos para las facturas de mi empresa. Abajo tienes el encargo. Hazlo así:
+- Si lleva algo entre corchetes [así], pregúntamelo antes de empezar.
+- Cuando acabes, dime en una frase qué has hecho y cómo verlo.
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT · Crear el detector de morosos
+En esta carpeta tienes facturas.csv con las facturas de 2026 de una empresa de jardinería
+(separado por punto y coma: factura, cliente, fecha_emision, fecha_vencimiento, importe_eur, fecha_pago;
+si fecha_pago está vacía, no se ha cobrado). Hoy es 2026-11-17.
+
+Créame un "Detector de morosos": una sola página web (detector-morosos.html) que funcione en mi ordenador,
+sin servidores ni internet, y que:
+1. Cargue facturas.csv (botón para elegir el archivo).
+2. Para cada cliente calcule: % de facturas pagadas tarde, días de retraso medio, deuda vencida hoy
+   y si está empeorando (últimos 3 meses frente a los anteriores).
+3. Le dé una puntuación de riesgo de 0 a 100 con un semáforo (verde, ámbar, rojo) y ordene a los clientes de peor a mejor.
+4. Al pulsar un cliente, enseñe su historial y un botón "Redactar reclamación" que escriba un email
+   educado si es ámbar y más firme si es rojo, con las facturas pendientes y sus importes.
+5. Arriba, un resumen: total vencido, cuánto se espera cobrar en los próximos 30 días teniendo en cuenta
+   lo que suele retrasarse cada cliente, y los 3 clientes que más dinero tienen pendiente.
+Diseño limpio, en español, que se lea bien en una pantalla grande para grabarlo. Explícame al final cómo calculas el riesgo.

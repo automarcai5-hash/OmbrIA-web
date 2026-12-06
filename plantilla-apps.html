@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -217,6 +224,57 @@
     <span class="eyebrow">Tu plantilla</span>
     <h2 id="prompts-titulo">Aquí tienes los 3 prompts</h2>
     <p>Así se usan:</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Claude.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Te enseña la lista y te pregunta cuál quieres. Elige y listo.</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Claude</button></div>
+    <pre id="todo" hidden>Hola. Quiero crear mini apps con Claude sin saber programar. Te paso 3 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+PROMPT 1 · Gestor de hábitos
+Crea un artifact interactivo: un gestor de hábitos diario.
+
+Quiero poder:
+- Añadir hábitos con un nombre y un emoji.
+- Marcar cada hábito como hecho cada día.
+- Ver la racha de días seguidos de cada hábito.
+- Ver una cuadrícula con las últimas 4 semanas, con los días cumplidos en verde.
+
+Empieza con 3 hábitos de ejemplo: beber 2 litros de agua, leer 20 minutos y caminar 30 minutos.
+Diseño limpio y motivador, que se vea bien en el móvil. Si es posible, que recuerde mis datos al volver a abrirlo.
+
+PROMPT 2 · Calculadora de gastos
+Crea un artifact interactivo: una calculadora de gastos mensual en euros.
+
+Quiero poder:
+- Escribir mis ingresos del mes.
+- Añadir gastos con concepto, cantidad y categoría (casa, comida, transporte, ocio, otros).
+- Borrar un gasto si me equivoco.
+
+Muestra arriba el total gastado, lo que me queda del mes y un gráfico con el reparto por categorías.
+Que funcione bien en el móvil y, si es posible, que recuerde mis datos al volver a abrirlo.
+
+PROMPT 3 · Temporizador Pomodoro
+Crea un artifact interactivo: un temporizador Pomodoro personalizable.
+
+Quiero:
+- Bloques de trabajo y de descanso con duración ajustable (por defecto 25 y 5 minutos).
+- Un descanso largo de 15 minutos cada 4 bloques de trabajo.
+- Botones de empezar, pausar y reiniciar.
+- Un contador de pomodoros completados hoy.
+- Un aviso con sonido al terminar cada bloque.
+
+Diseño minimalista, con el tiempo en grande para verlo bien desde el móvil.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/plantilla-apps-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
     <ol class="pasos">
       <li><span>Entra en <strong>claude.ai</strong> e inicia sesión (la cuenta gratuita sirve para empezar).</span></li>
       <li><span>Pulsa <strong>Copiar</strong> en el prompt que quieras y pégalo en un chat nuevo.</span></li>
@@ -264,6 +322,7 @@ Quiero:
 
 Diseño minimalista, con el tiempo en grande para verlo bien desde el móvil.</pre>
     </article>
+    </details>
 
     <div class="cta-final"><img class="cta-foto" src="assets/marc-perfil.jpg" alt="Marc" width="64" height="64"><div><strong>¿Tienes una empresa del sector ambiental?</strong> Si quieres automatizar tareas de verdad (partes de trabajo, informes, facturas…), la primera llamada es gratuita y sin compromiso: <a href="/diagnostico">reserva tu llamada</a>.<br><a class="cta-btn" href="/diagnostico">Reservar la llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
   </section>
@@ -333,6 +392,15 @@ Diseño minimalista, con el tiempo en grande para verlo bien desde el móvil.</p
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);

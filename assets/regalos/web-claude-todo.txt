@@ -1,0 +1,25 @@
+Hola. Quiero hacer la web de mi negocio. Abajo tienes 5 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el primero.
+- Si un paso lleva algo entre corchetes [así] o necesita un archivo o un texto mío, pídemelo antes de hacerlo.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- Háblame sin tecnicismos: no soy programador.
+
+PROMPT 1 · El encargo
+Vamos a hacer la web de mi negocio. Te paso mi logo, mis colores, un documento con lo que hago y 3 webs que me gustan.
+Antes de escribir nada, hazme las preguntas que necesites (máximo 8) para entenderlo bien.
+
+PROMPT 2 · El diseño
+Diseña la página de inicio en un solo archivo HTML, que se vea perfecta en el móvil.
+Estilo: moderno, limpio y con mis colores. Nada de plantillas genéricas.
+Secciones: lo que hago en una frase, a quién ayudo, 3 servicios, por qué yo, y contacto.
+
+PROMPT 3 · Los textos
+Reescribe todos los textos de la web: frases cortas, sin tecnicismos y hablando del problema del cliente, no de mí.
+Cada título, máximo 8 palabras. No inventes clientes, cifras ni opiniones.
+
+PROMPT 4 · El formulario de contacto
+Añade un formulario de contacto con nombre, email y mensaje, la casilla de aceptar la política de privacidad y un aviso cuando se envía.
+Dime qué opciones tengo para recibir los mensajes en mi correo sin montar un servidor.
+
+PROMPT 5 · La revisión final
+Revisa la web como si fueras un cliente que entra desde el móvil: qué no se entiende, qué sobra, qué tarda en cargar y qué falta para que me escriba. Corrígelo.

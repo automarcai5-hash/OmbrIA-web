@@ -1,0 +1,31 @@
+Hola. Quiero instalar y usar el plugin de Google (Elephant-Goldfish) en Claude Code. Abajo tienes los pasos y los comandos de una guía. Guíame tú:
+- Dime un paso cada vez: qué hago, dónde lo escribo y qué debería ver.
+- Espera a que te diga «hecho» o te cuente qué ha salido antes de seguir.
+- Si algo falla, ayúdame a arreglarlo con lo que te pegue.
+- Nunca me pidas mis claves: donde pone TU-CLAVE, la pongo yo en mi ordenador.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · Añadir el plugin de Google
+/plugin marketplace add google/elephant-goldfish-model
+
+PASO 2 · Instalarlo
+/plugin install egm@egm
+
+BRAINSTORM · Empezar una idea
+/egm:egm-brainstorm [Lo que quieres hacer, como se lo dirías a una persona: qué, para quién y dónde lo vas a usar.]
+
+SI NO SABES QUÉ CONTESTAR · Pedir opciones
+No lo sé, ¿qué me recomiendas? Explícame las opciones con sus pros y sus contras.
+
+REVIEW · Revisar el plan
+/egm:egm-review docs/designs/[tu-plan].md
+
+RESOLVE · Arreglar sin ir uno a uno
+/egm:egm-resolve Resuélvelos tú. En las decisiones importantes, elige lo que recomiendes y dime qué has elegido. Para lo demás, aplica lo que recomiendes sin preguntarme uno a uno.
+
+PROGRAMAR · Cuando el plan está aprobado
+Implementa el diseño aprobado.
+
+PROYECTO QUE YA TIENES · La revisión de 60 segundos
+/egm:egm-review README.md
+(si te pregunta por contexto, pásale los archivos del código)

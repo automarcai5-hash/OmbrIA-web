@@ -174,6 +174,13 @@
   .pie a:hover { color: var(--azul-claro); }
   .pie svg { width: 15px; height: 15px; }
   @media (max-width: 560px) { .barra .red span { display: none; } .cta-final { flex-direction: column; align-items: flex-start; } .autor span { font-size: .8rem; } }
+  .descarga { margin: 6px 0 14px; }
+  .descarga .btn { display: inline-block; width: auto; padding-left: 34px; padding-right: 34px; }
+  .mini { font-size: .92rem; color: var(--muted); }
+  .mini a { color: var(--azul-claro); }
+  details.todos { margin: 10px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: rgba(5,7,13,.3); }
+  details.todos summary { cursor: pointer; color: var(--azul-claro); font-weight: 600; }
+  details.todos[open] summary { margin-bottom: 14px; }
 </style>
 </head>
 <body>
@@ -216,6 +223,44 @@
     <span class="eyebrow">Tu guía</span>
     <h2 id="prompts-titulo">Aquí tienes la guía</h2>
     <p>Así lo tengo montado yo. Sigue los pasos en orden y no te saltes el de seguridad.</p>
+    <h3>Hazlo en 1 minuto</h3>
+    <ol class="pasos">
+      <li><span>Abre Hermes.</span></li>
+      <li><span>Pulsa el botón, pégalo y dale a Enter.</span></li>
+      <li><span>Te enseña la lista y te pregunta cuál quieres. Elige y listo.</span></li>
+    </ol>
+    <div class="descarga"><button class="btn copiar-todo" type="button" data-target="todo">Copiar todo para Hermes</button></div>
+    <pre id="todo" hidden>Hola. Quiero probar estos encargos con mi asistente. Te paso 5 encargos. Haz esto:
+- Primero, enséñame la lista con una frase de cada uno y pregúntame cuál quiero.
+- Si lleva algo entre corchetes [así] o necesita que te pegue un texto, pídemelo antes de empezar.
+- Haz uno cada vez y, al acabar, pregúntame si quiero otro.
+- Háblame en español y sin tecnicismos.
+
+ENCARGO 1 · Preparar una llamada a un cliente
+Investiga la empresa [nombre], su web es [web].
+Dime en cinco líneas a qué se dedica y qué tareas de oficina podría ahorrarse con automatización.
+Y dame tres preguntas para hacerle cuando les llame.
+
+ENCARGO 2 · Tu resumen de cada mañana
+De lunes a viernes, a las 8:00, mándame un resumen corto con lo que te he ido apuntando el día anterior y lo que tengo pendiente para hoy.
+
+ENCARGO 3 · Apuntar sin parar lo que estás haciendo
+Apunta esto como pendiente: [lo que se te acaba de ocurrir; por ejemplo: pedir presupuesto de gasoil al proveedor nuevo].
+Y el [día] a las [hora] recuérdamelo.
+
+ENCARGO 4 · Comparar proveedores o herramientas
+Busca [tres] opciones de [lo que necesitas; por ejemplo: software de control horario para una empresa de 8 personas].
+Hazme una tabla con el precio, lo bueno, lo malo y para quién es cada una.
+Dime de dónde sacas cada dato y de qué fecha es, porque los precios cambian.
+
+ENCARGO 5 · Un borrador de email
+Escríbeme un borrador de email para [cliente] sobre [tema; por ejemplo: un retraso de dos días en la entrega por la lluvia].
+Tono cercano y profesional, máximo 8 líneas.
+No lo envíes: pásamelo a mí para revisarlo.
+</pre>
+    <p class="mini">¿Prefieres un archivo? <a href="assets/regalos/hermes-asistente-todo.txt" download>Descárgalo</a> y pégalo cuando quieras.</p>
+    <details class="todos">
+      <summary>Ver los prompts uno a uno</summary>
 
     <h3>Lo que necesitas</h3>
     <ol class="pasos">
@@ -279,6 +324,7 @@ Tono cercano y profesional, máximo 8 líneas.
 No lo envíes: pásamelo a mí para revisarlo.
 </pre>
     </article>
+    </details>
 
     <div class="cta-final"><img class="cta-foto" src="assets/marc-perfil.jpg" alt="Marc" width="64" height="64"><div><strong>¿Prefieres que te lo monte yo?</strong> Si quieres un asistente así en tu empresa, adaptado a cómo trabajáis y con la seguridad bien hecha, la primera llamada es gratuita y sin compromiso: <a href="/diagnostico?utm_source=youtube&amp;utm_content=hermes-asistente">reserva tu llamada</a>.<br><a class="cta-btn" href="/diagnostico?utm_source=youtube&amp;utm_content=hermes-asistente">Reservar la llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
   </section>
@@ -348,6 +394,15 @@ No lo envíes: pásamelo a mí para revisarlo.
     }
   });
 
+  document.querySelectorAll('.copiar-todo').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const txt = document.getElementById(btn.dataset.target).textContent;
+      const base = btn.textContent;
+      const ok = function () { btn.textContent = '¡Copiado! Ahora pégalo'; setTimeout(function () { btn.textContent = base; }, 2500); };
+      const plan = function () { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(plan); else plan();
+    });
+  });
   document.querySelectorAll('.copiar').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = document.getElementById(btn.dataset.target);
