@@ -32,6 +32,7 @@ Web estática: HTML + CSS + JS sin framework ni build.
   - Iconos de línea en SVG (nunca emojis) en las tarjetas (`.ico`) y en contacto.
   - `diagnostico.html` **no usa este CSS** (tiene su propio `<style>`): el diseño azul está copiado al final de su bloque de estilos. Si se cambia el diseño, cambiarlo también allí.
   - Copias del diseño verde anterior en `historial/2026-12-07-diseno-azul/`.
+  - **`/assets` se guarda 30 días en el navegador**: las páginas enlazan `ombria-2026.css?v=20261207`. Al cambiar el CSS, subir la versión (`?v=AAAAMMDD`) en todas las páginas **y** en el nodo «Preparar GitHub» del bot; si no, quien ya visitó la web sigue viendo el diseño viejo.
   - Cabecera (`header.top`) y pie iguales en todas las páginas. En la portada, una ilustración SVG propia (no la foto de Marc). Su foto va en Nosotros.
   - `assets/css/ombria-tech.css` (el antiguo "HUD forestal") solo lo usan ya las landings de recursos (`plantilla-apps`, `prompts-campo`, `crm-claude-code`, `buscador-clientes`, `cuestionario-clientes`) y los dos `blog-*.html` huérfanos.
   - Los enlaces internos a `/diagnostico` van **sin UTM** (pisarían la fuente real del visitante). Excepción: el recuadro final de cada artículo lleva `utm_source=blog&utm_medium=organico&utm_content=<slug>`.
