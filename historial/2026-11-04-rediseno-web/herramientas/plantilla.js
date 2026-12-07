@@ -20,7 +20,7 @@ function construirArticulo(d) {
     '<meta property="og:type" content="article" /><meta property="og:url" content="' + d.canonicalUrl + '" />',
     '<meta property="og:image" content="' + d.imagen + '" /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content="OmbrIA" />',
     '<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="' + d.titulo + '" /><meta name="twitter:description" content="' + d.metaDesc + '" /><meta name="twitter:image" content="' + d.imagen + '" />',
-    '<meta name="theme-color" content="#06110f" />',
+    '<meta name="theme-color" content="#05070D" />',
     '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"' + d.titulo + '","description":"' + d.metaDesc + '","image":"' + d.imagen + '","author":{"@type":"Organization","name":"OmbrIA","url":"https://ombria.es"},"publisher":{"@type":"Organization","name":"OmbrIA","logo":{"@type":"ImageObject","url":"https://ombria.es/assets/logo.png"}},"datePublished":"' + d.fechaISO + '","dateModified":"' + (d.fechaModISO || d.fechaISO) + '","url":"' + d.canonicalUrl + '","mainEntityOfPage":"' + d.canonicalUrl + '"}</script>',
     '<script src="/cookies.js"></script>',
     '<script src="/assets/utm.js"></script>',

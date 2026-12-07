@@ -47,16 +47,16 @@
 
   var css =
     '#ombria-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:760px;margin:0 auto;' +
-    'background:#0f1e1e;color:rgba(255,255,255,.85);border:1px solid rgba(45,148,148,.45);border-radius:14px;' +
+    'background:#0A1020;color:rgba(255,255,255,.85);border:1px solid rgba(46,155,255,.45);border-radius:14px;' +
     'box-shadow:0 10px 40px rgba(0,0,0,.35);padding:20px 22px;font-family:Outfit,system-ui,sans-serif;font-size:.92rem;line-height:1.55}' +
     '#ombria-cookies p{margin:0 0 14px}' +
     '#ombria-cookies strong{color:#fff}' +
-    '#ombria-cookies a{color:#7dd9d9}' +
+    '#ombria-cookies a{color:#7CC3FF}' +
     '#ombria-cookies .oc-btns{display:flex;gap:10px;flex-wrap:wrap}' +
     '#ombria-cookies button{flex:1 1 160px;font:inherit;font-weight:600;padding:11px 18px;border-radius:50px;cursor:pointer;' +
-    'border:2px solid #2d9494;background:#2d9494;color:#fff}' +
+    'border:2px solid #1F7BEA;background:#1F7BEA;color:#fff}' +
     '#ombria-cookies button.oc-reject{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}' +
-    '#ombria-cookies button:focus-visible{outline:3px solid #7dd9d9;outline-offset:2px}';
+    '#ombria-cookies button:focus-visible{outline:3px solid #7CC3FF;outline-offset:2px}';
 
   function showBanner() {
     if (document.getElementById('ombria-cookies')) return;

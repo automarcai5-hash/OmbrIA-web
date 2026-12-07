@@ -8,7 +8,7 @@
 <meta name="description" content="Analizamos tu empresa, detectamos dónde pierdes tiempo y dinero y te damos un plan detallado para solucionarlo. Primera llamada gratuita y sin compromiso." />
 <meta name="robots" content="noindex, follow" />
 <link rel="canonical" href="https://ombria.es/diagnostico" />
-<meta name="theme-color" content="#2d9494" />
+<meta name="theme-color" content="#05070D" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -273,6 +273,52 @@
   .about { display: flex; gap: 26px; align-items: center; max-width: 760px; margin: 0 auto; }
   .about img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: var(--shadow); }
   @media (max-width: 640px) { .about { flex-direction: column; text-align: center; } .time-box { padding: 28px 22px; } .hero { padding: 76px 5% 56px; } }
+
+  /* ===== Diseño azul eléctrico (2026-12-07): negro, blanco y azul #2E9BFF, con fondo animado y destellos (igual que ombria-2026.css) ===== */
+  :root { --color-primary: #2E9BFF !important; --color-primary-dark: #1F6FE0 !important; --color-primary-light: rgba(46,155,255,.08) !important;
+    --color-dark: #F4F7FF !important; --color-text: #C9D3EA !important; --color-muted: #9AA8C7 !important; --color-light: rgba(8,12,26,.55) !important;
+    --color-white: #ffffff !important; --shadow: 0 14px 40px rgba(0,0,0,.45); --shadow-hover: 0 18px 50px -18px rgba(46,155,255,.55); }
+  html { background: #05070D; }
+  body { background: transparent !important; color: #C9D3EA !important; position: relative; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background: radial-gradient(620px circle at 8% -5%, rgba(46,155,255,.30), transparent 62%), radial-gradient(560px circle at 100% 105%, rgba(27,79,216,.34), transparent 62%),
+      radial-gradient(380px circle at 88% 38%, rgba(255,138,61,.07), transparent 65%), linear-gradient(rgba(46,155,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(46,155,255,.055) 1px, transparent 1px);
+    background-size: auto, auto, auto, 48px 48px, 48px 48px; animation: ob-rejilla 18s linear infinite; }
+  @keyframes ob-rejilla { to { background-position: 0 0, 0 0, 0 0, 0 48px, 0 48px; } }
+  body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: url(/assets/img/estrellas.svg) 0 0 / 900px 900px repeat, url(/assets/img/estrellas-2.svg) 0 0 / 1300px 1300px repeat; animation: ob-cielo 120s linear infinite; }
+  @keyframes ob-cielo { to { background-position: 0 -900px, 0 -1300px; } }
+  .hero { background: transparent !important; }
+  .hero .lead, .bg-dark p { color: #A9B6D3 !important; }
+  .hero-trust { color: #9AA8C7 !important; }
+  .hero-checks li { color: #F4F7FF !important; }
+  .hero-checks li::before, .time-box li::before, .know-list li::before { color: #4DAEFF !important; }
+  .eyebrow { color: #7CC3FF !important; }
+  .bg-dark { background: rgba(4,6,14,.7) !important; }
+  .card, .offer-box, .form-box, .cost-box { background: rgba(12,18,36,.78) !important; border: 1px solid rgba(46,155,255,.18) !important; backdrop-filter: blur(6px); }
+  .card:hover { border-color: rgba(46,155,255,.55) !important; box-shadow: 0 18px 50px -18px rgba(46,155,255,.55); }
+  .offer-box { border: 1.5px solid rgba(46,155,255,.55) !important; }
+  .card .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(46,155,255,.1); border: 1px solid rgba(46,155,255,.25); }
+  .card .icon svg { width: 24px; height: 24px; stroke: #7CC3FF; }
+  .problem-list li, .step, .offer-item, .faq-item { border-color: rgba(46,155,255,.18) !important; }
+  .problem-list li::before { color: #FF6B5E !important; }
+  .highlight-box { border-left-color: #2E9BFF !important; color: #F4F7FF !important; }
+  .cost-formula, .objection h3 { color: #7CC3FF !important; }
+  .step-num { background: linear-gradient(135deg, #3AA8FF, #1F6FE0) !important; box-shadow: 0 0 16px -2px rgba(46,155,255,.8); }
+  .time-box { background: radial-gradient(120% 140% at 0% 0%, rgba(46,155,255,.3), transparent 55%), linear-gradient(135deg, #0D2A66, #070B18) !important; border: 1px solid rgba(46,155,255,.35); }
+  .time-box p, .time-box li { color: #DCE4F5 !important; }
+  .form-section { background: transparent !important; }
+  .form-row label { color: #F4F7FF !important; }
+  .form-row input, .form-row textarea, .form-row select { background: rgba(5,7,13,.6) !important; border: 1px solid rgba(46,155,255,.25) !important; color: #F4F7FF !important; }
+  .form-row input:focus, .form-row textarea:focus { border-color: #2E9BFF !important; box-shadow: 0 0 0 3px rgba(46,155,255,.18); }
+  .closing-bar { background: transparent !important; border-top: 1px solid rgba(46,155,255,.18); }
+  .btn { position: relative; overflow: hidden; background: linear-gradient(135deg, #3AA8FF, #1F6FE0) !important; box-shadow: 0 10px 30px -10px rgba(46,155,255,.8); animation: ob-pulso 2.8s ease-in-out infinite; }
+  .btn:hover { background: linear-gradient(135deg, #5AB8FF, #2E83F0) !important; }
+  .btn::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: ob-destello 3.4s ease-in-out infinite; pointer-events: none; }
+  @keyframes ob-destello { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  @keyframes ob-pulso { 50% { box-shadow: 0 10px 44px -4px rgba(46,155,255,.95); } }
+  .form-box a, .legal-note a, p a { color: #7CC3FF !important; }
+  @media (prefers-reduced-motion: reduce) { body::before, body::after, .btn, .btn::after { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -280,7 +326,7 @@
 <!-- 1. HERO -->
 <section class="hero">
   <div class="section-inner">
-    <span class="eyebrow" style="color:#8fd4d4 !important;">Consultoría · Automatización · IA para empresas</span>
+    <span class="eyebrow" style="color:#7CC3FF !important;">Consultoría · Automatización · IA para empresas</span>
     <h1>Analizamos tu empresa y te decimos dónde estás perdiendo tiempo y dinero.</h1>
     <p class="lead">Una consultoría para detectar las tareas que te frenan y un plan detallado para quitártelas de encima, con IA y automatización solo donde tenga sentido. <strong style="color:#ffffff !important;">Para que dediques ese tiempo a lo que hace crecer tu empresa: ganar más clientes.</strong></p>
     <a href="#formulario" class="btn">Reserva tu llamada gratuita</a>
@@ -297,9 +343,9 @@
   <div class="section-inner">
     <h2 class="center">¿Te suena?</h2>
     <div class="grid">
-      <div class="card"><span class="icon">🔁</span><h3>Las mismas tareas cada día</h3><p>Copiar datos, pasar partes a limpio, hacer presupuestos, contestar las mismas preguntas…</p></div>
-      <div class="card"><span class="icon">🗂️</span><h3>La información, por todas partes</h3><p>Entre correos, hojas de Excel, WhatsApp y papeles. Encontrar algo lleva su rato.</p></div>
-      <div class="card"><span class="icon">⏳</span><h3>Sabes que se pierde tiempo</h3><p>Pero no exactamente dónde, cuánto te cuesta ni por dónde empezar a arreglarlo.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><h3>Las mismas tareas cada día</h3><p>Copiar datos, pasar partes a limpio, hacer presupuestos, contestar las mismas preguntas…</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg></span><h3>La información, por todas partes</h3><p>Entre correos, hojas de Excel, WhatsApp y papeles. Encontrar algo lleva su rato.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 5 10 6 10 10S7 17 7 22M17 2c0 5-10 6-10 10s10 5 10 10"/></svg></span><h3>Sabes que se pierde tiempo</h3><p>Pero no exactamente dónde, cuánto te cuesta ni por dónde empezar a arreglarlo.</p></div>
     </div>
   </div>
 </section>
@@ -336,12 +382,12 @@
   <div class="section-inner">
     <div class="section-narrow center">
       <h2>El tiempo que recuperas, para hacer crecer tu empresa</h2>
-      <p class="lead" style="color:#cfe3e3 !important;">Cada hora que dejas de perder en papeleo y tareas repetitivas es una hora que puedes dedicar a lo que de verdad da dinero.</p>
+      <p class="lead" style="color:#A9B6D3 !important;">Cada hora que dejas de perder en papeleo y tareas repetitivas es una hora que puedes dedicar a lo que de verdad da dinero.</p>
     </div>
     <div class="grid">
-      <div class="card" style="background:#24413f !important; border-color:#2f5552 !important;"><span class="icon">🤝</span><h3 style="color:#fff !important;">Más clientes</h3><p style="color:#cfe3e3 !important;">Tiempo para vender, hacer seguimiento y contestar a los clientes antes que la competencia.</p></div>
-      <div class="card" style="background:#24413f !important; border-color:#2f5552 !important;"><span class="icon">📈</span><h3 style="color:#fff !important;">Más negocio</h3><p style="color:#cfe3e3 !important;">Tiempo para pensar en tu empresa, abrir nuevos servicios y crecer, en vez de apagar fuegos.</p></div>
-      <div class="card" style="background:#24413f !important; border-color:#2f5552 !important;"><span class="icon">😮‍💨</span><h3 style="color:#fff !important;">Menos estrés</h3><p style="color:#cfe3e3 !important;">Menos errores, menos cosas olvidadas y menos papeleo por la noche. Para ti y para tu equipo.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>Más clientes</h3><p>Tiempo para vender, hacer seguimiento y contestar a los clientes antes que la competencia.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M15 7h5v5"/></svg></span><h3>Más negocio</h3><p>Tiempo para pensar en tu empresa, abrir nuevos servicios y crecer, en vez de apagar fuegos.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Menos estrés</h3><p>Menos errores, menos cosas olvidadas y menos papeleo por la noche. Para ti y para tu equipo.</p></div>
     </div>
   </div>
 </section>
