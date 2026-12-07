@@ -92,6 +92,12 @@ El flujo de n8n **Agente creador de blog OmbrIA** (`58WdGeVhd2HAnF2y`) hace comm
 - La CSP solo permite estos orígenes externos: scripts de `www.googletagmanager.com`, CSS de Google Fonts, `fetch` a `ombria-n8n.fhqb2h.easypanel.host` y Google Analytics, e imágenes de cualquier `https:`. Admite scripts inline (`'unsafe-inline'`). **Si se añade un servicio externo nuevo (un vídeo de YouTube, un mapa, Calendly, otro script…), hay que añadir su dominio a la CSP**, porque si no el navegador lo bloquea. Se prueba con un servidor local que imite las cabeceras y Chrome headless, mirando si la consola muestra "violates the following Content Security Policy".
 - La web es estática (sin WordPress, sin base de datos y sin panel), así que tiene muy poca superficie de ataque.
 
+## Estadísticas y conversiones (2026-12-07)
+- **Analytics no se puede leer desde aquí**: Google bloquea el login de `gcloud` con permisos de Analytics y Search Console. Marc pasa capturas, o habría que crear un cliente OAuth propio en el proyecto `ombria`.
+- Foto del 2026-12-07: 12 usuarios y 35 vistas en 7 días (solo cuenta a quien acepta cookies). En Search Console, 113 clics y 1.740 impresiones en 3 meses, posición media 11; 65 clics son de la marca «ombria».
+- **Evento de conversión `generate_lead`:** lo manda `cookies.js` (al final) cuando un `fetch` POST a `/webhook/captacion-leads` o `/webhook/lead-magnet` responde bien, con `formulario`, `tipo_lead` (contacto o regalo) y `fuente`. Vale para todas las páginas que cargan `cookies.js`, sin tocar cada formulario. Marc tiene que marcarlo como **evento clave** en Analytics.
+- La portada enlaza 3 guías del blog («Guías gratis») para empujarlas en Google: IA para pymes, automatización de tareas y apps de IA gratis.
+
 ## SEO
 - Cada página lleva title, description, `canonical`, Open Graph, Twitter Card y JSON-LD. Al crear o cambiar una página, mantenerlos y actualizar `sitemap.xml`.
 - Objetivo: title de 50 a 60 caracteres y description de 150 a 155. Palabra clave principal: "IA / automatización para empresas", con el nicho medioambiental (forestal, jardinería, viveros) como especialidad.
@@ -107,10 +113,10 @@ La skill **`auditoria-seo`** está en [.claude/skills/auditoria-seo/SKILL.md](.c
 - ✅ Código postal unificado (46021).
 - ✅ Enlaces `target="<em>blank"` del blog corregidos.
 - ⏳ **Imágenes pesadas**: `assets/` ocupa 24 MB y hay JPG de unos 1 MB (`ombria-13/14/16/17/1.jpg`). Falta pasarlas a WebP (máx. 1600 px, unos 150 KB), reducir el hero, usar `<img loading="lazy">` en la galería y aligerar el logo.
-- ⏳ **Canibalización por "drones forestales España"**: hay 5 artículos (tecnologia, aplicaciones-tendencias, revolucion, incendios…) y no hay redirecciones 301 en `vercel.json`. Los temas ajenos al sector (Chip Roy, Michael Burry, riesgo existencial, Anthropic) diluyen la autoridad temática.
+- ✅ **Canibalización por "drones forestales España" (resuelta el 2026-12-07)**: `drones-forestales-espana-incendios`, `-tecnologia` y `-aplicaciones-tendencias` se juntaron en `revolucion-drones-forestales-espana.html` (el que más clics tenía) y redirigen a él con 301 en `vercel.json`. Copias en `historial/2026-12-07-seo/`. Antes:: hay 5 artículos (tecnologia, aplicaciones-tendencias, revolucion, incendios…) y no hay redirecciones 301 en `vercel.json`. Los temas ajenos al sector (Chip Roy, Michael Burry, riesgo existencial, Anthropic) diluyen la autoridad temática.
 - ⏳ **Artículos huérfanos**: `blog-agente-ia-empresa-forestal.html` y `blog-automatizacion-procesos-forestales.html` no están en el blog ni en el sitemap.
 - ⏳ Titles: home 35 caracteres (corto), contacto 70 y diagnóstico 68 (largos), artículos de 67 a 84.
-- ⏳ Errata "ombreia" en `blog/mejores-apps-inteligencia-artificial-gratis.html`.
+- ✅ Errata "ombreia" corregida (2026-12-07). Ese artículo se reescribió como guía general de apps de IA gratis (248 impresiones y 2,4 % de clics en Search Console), con la etiqueta «IA para empresas».
 - ⏳ `/favicon.ico` devuelve 404.
 
 ## Forma de trabajar

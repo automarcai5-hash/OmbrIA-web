@@ -125,3 +125,33 @@
   if (document.body) poner();
   else document.addEventListener('DOMContentLoaded', poner);
 })();
+
+/* Conversiones en Google Analytics (2026-12-07): cuando un formulario envía bien un lead a n8n
+   (captacion-leads = contacto y diagnóstico; lead-magnet = regalos), se manda el evento «generate_lead»
+   con el formulario de origen. Solo llega a Analytics si la persona aceptó las cookies (gtag hace cola hasta entonces).
+   En Analytics hay que marcar «generate_lead» como evento clave. */
+(function () {
+  if (!window.fetch) return;
+  var original = window.fetch;
+  window.fetch = function (url, opts) {
+    var p = original.apply(this, arguments);
+    try {
+      var u = String(url && url.url ? url.url : url);
+      if (/\/webhook\/(captacion-leads|lead-magnet)/.test(u) && opts && /post/i.test(opts.method || '')) {
+        var datos = {};
+        try { datos = JSON.parse(opts.body || '{}'); } catch (e) {}
+        var tipo = /lead-magnet/.test(u) ? 'regalo' : 'contacto';
+        p.then(function (res) {
+          if (res && res.ok && typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', {
+              formulario: datos.formulario || datos.recurso || tipo,
+              tipo_lead: tipo,
+              fuente: datos.utm_source || '(directo)'
+            });
+          }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    return p;
+  };
+})();

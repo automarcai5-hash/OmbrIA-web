@@ -138,7 +138,6 @@
           body: JSON.stringify(data)
         });
         if (!res.ok) throw new Error('Respuesta no OK del servidor');
-        if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'contacto', event_label: 'formulario_web' });
         contactoForm.style.display = 'none';
         document.getElementById('contacto-success').style.display = 'block';
       } catch (err) {
