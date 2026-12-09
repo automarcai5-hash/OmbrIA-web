@@ -1,0 +1,16 @@
+3 HERRAMIENTAS DE IA DE GOOGLE GRATIS (de Marc · @marcchirlaque.ia)
+
+1 · NOTEBOOKLM · Un PDF se convierte en un pódcast
+Enlace: https://notebooklm.google.com
+Cómo: sube un PDF (un informe, un manual, un artículo), pulsa «Resumen en audio» y, en personalizar, pega esto:
+Hazlo en español, de unos 5 minutos, para alguien que no sabe nada del tema, y termina con las 3 ideas más importantes.
+
+2 · AI STUDIO · Prueba los modelos de Google sin pagar
+Enlace: https://aistudio.google.com
+Cómo: elige un modelo de Gemini y pega esto:
+Te paso este texto: [pega el texto]. Hazme un resumen en 5 puntos y una tabla con las fechas, los nombres y las cantidades que salgan.
+
+3 · GEMINI · Portadas con tu cara de verdad
+Enlace: https://gemini.google.com
+Cómo: sube una foto tuya de pecho para arriba y pega esto (cambia lo que va entre corchetes):
+Usa a la persona de la foto exactamente igual: misma cara, mismo pelo, misma ropa. No cambies sus rasgos. Imagen vertical 9:16. La persona de pecho para arriba, grande, con [gesto: sorpresa, señalando, sujetando algo]. [Objeto o logo], grande, en 3D, con brillo y con sus colores reales. Fondo de estudio oscuro, casi negro, con una luz de color [color] detrás de la persona y del objeto, y una rejilla muy tenue. Iluminación de estudio en la cara, realista, como una foto de verdad, no un dibujo. Deja libre la parte de arriba para poner un texto después. Sin ningún texto ni letras.

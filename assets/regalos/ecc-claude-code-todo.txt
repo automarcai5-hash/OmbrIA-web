@@ -1,0 +1,21 @@
+Hola, Claude. Quiero instalar Everything Claude Code (ECC), un plugin gratuito con agentes, skills y comandos para ti. El repositorio oficial es https://github.com/affaan-m/ECC (instálalo solo desde ahí). Guíame tú:
+- Háblame en español y sin tecnicismos: no soy programador.
+- Dime un paso cada vez: qué hago, dónde lo escribo y qué debería ver.
+- Espera a que te diga «hecho» o te cuente qué ha salido antes de seguir. Si algo falla, ayúdame a arreglarlo con lo que te pegue.
+- Los comandos que empiezan por /plugin los escribo yo en la terminal de Claude Code (el panel de VS Code no tiene /plugin).
+- Nunca me pidas contraseñas ni claves.
+
+PASO 0 · Antes de nada, una copia
+Mira qué tengo ya instalado (skills, agentes, comandos y hooks) y haz una copia de seguridad de mi archivo ~/.claude/settings.json. ECC añade reglas y hooks, y quiero poder volver atrás.
+
+PASO 1 · Añadir el repositorio
+/plugin marketplace add https://github.com/affaan-m/ECC
+
+PASO 2 · Instalarlo
+/plugin install ecc@ecc
+
+PASO 3 · Comprobar
+Dime que abra una sesión nueva. Pregúntame a qué me dedico y explícame, en una frase cada uno, los 5 comandos o agentes de ECC que más me pueden servir. Empieza por /plan.
+
+SI NO ME CONVENCE
+Ayúdame a quitarlo desde el menú /plugin y a dejarlo todo como estaba con la copia del paso 0.

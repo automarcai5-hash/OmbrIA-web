@@ -1,0 +1,20 @@
+Hola, Claude. Quiero instalar 2 plugins en Claude Code: document-skills, de Anthropic, y egm (Elephant-Goldfish), de Google. Abajo tienes los comandos. Guíame tú:
+- Háblame en español y sin tecnicismos: no soy programador.
+- Dime un paso cada vez: qué hago, dónde lo escribo y qué debería ver.
+- Espera a que te diga «hecho» o te cuente qué ha salido antes de seguir. Si algo falla, ayúdame a arreglarlo con lo que te pegue.
+- Los comandos que empiezan por /plugin los escribo yo en la terminal de Claude Code (el panel de VS Code no tiene /plugin).
+- Nunca me pidas contraseñas ni claves.
+
+PLUGIN 1 · document-skills (Anthropic): Word, Excel, PowerPoint, PDF y webs que no parecen hechas con IA
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+
+PLUGIN 2 · egm (Google): revisores que critican el plan antes de hacerlo
+/plugin marketplace add google/elephant-goldfish-model
+/plugin install egm@egm
+
+AL ACABAR
+Dime que abra una sesión nueva. Pregúntame a qué me dedico y enséñame 3 cosas que puedo pedirte ya con estos plugins, adaptadas a mi trabajo. Por ejemplo:
+- Hazme un Excel con [lo que necesites], con fórmulas y bien presentado.
+- Hazme una presentación de PowerPoint de 6 diapositivas sobre [tema].
+- /egm:egm-brainstorm [lo que quieres hacer, como se lo dirías a una persona]

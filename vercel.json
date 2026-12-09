@@ -129,6 +129,22 @@
       "destination": "/claude-code-7-usos.html"
     },
     {
+      "source": "/agency-agents",
+      "destination": "/agency-agents.html"
+    },
+    {
+      "source": "/plugins-claude-code",
+      "destination": "/plugins-claude-code.html"
+    },
+    {
+      "source": "/ecc-claude-code",
+      "destination": "/ecc-claude-code.html"
+    },
+    {
+      "source": "/google-gratis",
+      "destination": "/google-gratis.html"
+    },
+    {
       "source": "/cuestionario-clientes",
       "destination": "/cuestionario-clientes.html"
     }

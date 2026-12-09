@@ -1,0 +1,27 @@
+Hola, Claude. Quiero instalar Agency Agents, una colección gratuita de agentes especialistas para ti (https://github.com/msitarzewski/agency-agents). Haz esto:
+- Háblame en español y sin tecnicismos: no soy programador.
+- Ve de uno en uno y espera a que te diga «sigue» antes del siguiente paso.
+- Antes de copiar nada, dime qué vas a hacer y dónde.
+
+PASO 1 · Descargar
+Descarga el repositorio en una carpeta temporal (con git clone). Si no tengo Git, dime cómo instalarlo.
+
+PASO 2 · Elegir las áreas
+Enséñame las áreas que trae (marketing, ventas, diseño, finanzas, gestión de proyectos, soporte…) con cuántos agentes tiene cada una, y pregúntame cuáles quiero. No los instales todos de golpe.
+
+PASO 3 · Instalar
+Copia los archivos .md de las áreas que elija a mi carpeta de agentes de Claude Code (~/.claude/agents/). No borres ni sobrescribas ningún agente que ya tenga: si alguno se llama igual, pregúntame.
+
+PASO 4 · Comprobar
+Dime que cierre y vuelva a abrir Claude Code y que escriba /agents para verlos. Después, pregúntame a qué me dedico y enséñame cuál de estos 10 me sirve más, con el encargo adaptado a mi negocio:
+
+1 · Instagram Curator (Instagram): Usa el agente Instagram Curator y hazme un plan de 7 publicaciones para [mi negocio], con el gancho de cada una. Contéstame en español.
+2 · Content Creator (Contenido): Usa el agente Content Creator y hazme el calendario de contenido de un mes para [mi negocio]: qué publico cada semana y en qué red. En español.
+3 · SEO Specialist (Web y Google): Usa el agente SEO Specialist, revisa mi web [pega la dirección] y dime las 5 mejoras más importantes para salir en Google, por orden. En español.
+4 · Email Marketing Strategist (Emails): Usa el agente Email Marketing Strategist y escríbeme 3 emails de bienvenida para la gente que se apunta a [mi regalo o mi web]. En español y con mi tono: cercano y sin vender.
+5 · Proposal Strategist (Propuestas): Usa el agente Proposal Strategist y ayúdame a preparar la propuesta para [el cliente]: qué gana, por qué nosotros y cómo lo presento. En español.
+6 · Outbound Strategist (Ventas): Usa el agente Outbound Strategist: define mi cliente ideal y escríbeme el primer mensaje para contactar con [tipo de empresa]. En español, corto y sin sonar a vendedor.
+7 · Bookkeeper & Controller (Cuentas): Usa el agente Bookkeeper & Controller: ordéname estos gastos del mes por categorías y dime qué me falta para cerrarlo. [Pega los gastos, sin datos personales.] En español.
+8 · UI Designer (Diseño): Usa el agente UI Designer, revisa el diseño de [mi web o mi app] y dime qué cambiarías para que parezca más profesional. En español.
+9 · Image Prompt Engineer (Imágenes): Usa el agente Image Prompt Engineer y escríbeme el prompt para generar con IA una foto realista de [lo que quieras]. Explícamelo en español; el prompt, en inglés.
+10 · Meeting Notes Specialist (Reuniones): Usa el agente Meeting Notes Specialist: de estas notas de la reunión, sácame las decisiones, las tareas con su responsable y las dudas pendientes. [Pega las notas.] En español.
