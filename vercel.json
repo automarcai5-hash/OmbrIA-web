@@ -125,6 +125,10 @@
       "destination": "/crm-gratis.html"
     },
     {
+      "source": "/segundo-cerebro",
+      "destination": "/segundo-cerebro.html"
+    },
+    {
       "source": "/claude-code-7-usos",
       "destination": "/claude-code-7-usos.html"
     },

@@ -1,0 +1,36 @@
+Hola, Claude. Quiero montar un segundo cerebro con Obsidian que compartan todas mis IAs (tú y mi asistente). Estás en la carpeta de mi bóveda. Abajo tienes 8 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el PASO 1.
+- Al acabar cada paso, dime en una frase qué has hecho y espera a que te diga «sigue».
+- En el PASO 4, pregúntame antes el tema. En el PASO 5, pregúntame si uso Hermes u otro asistente y dónde está la bóveda en él; si no uso ninguno, sáltatelo.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · Las carpetas
+Crea en esta carpeta (mi bóveda de Obsidian) las carpetas Inbox (lo que entra), Ideas, Diario y Plantillas. Si alguna ya existe, no borres ni muevas nada.
+
+PASO 2 · Las plantillas
+En Plantillas crea dos notas:
+1) «Plantilla de idea.md», con las propiedades tags (vacía) y creada (la fecha), un título, un resumen de una o dos frases, los puntos clave y una línea «Relacionado: [[ ]]».
+2) «Plantilla de tarea.md», con tags: [tarea], creada, el título de la tarea y una casilla «- [ ] Qué hay que hacer 📅 fecha límite».
+Las etiquetas siempre en la propiedad «tags»: es la única que reconoce Obsidian.
+
+PASO 3 · Los conectores oficiales de Obsidian
+Dime que abra la terminal (Terminal → New Terminal) y que pegue estas dos órdenes, de una en una, esperando a que acabe la primera:
+claude plugin marketplace add obsidianmd/obsidian-skills
+claude plugin install obsidian@obsidian-skills
+Después, que abra una sesión nueva de Claude Code para que los cargue.
+
+PASO 4 · La prueba
+¿Qué tengo apuntado sobre TEMA? Dime en 3 líneas qué hay y en qué nota está cada cosa. Busca y lee solo las notas que hagan falta, no toda la bóveda.
+
+PASO 5 · Hermes (o tu asistente) escribe en la bóveda
+Prepárame este mensaje con la ruta de mi bóveda puesta, para que se lo mande a Hermes (o a mi asistente de IA):
+A partir de ahora, mi bóveda de Obsidian está en RUTA DE TU BÓVEDA. Cuando te mande una idea (por texto o por audio), guárdala como nota nueva en la carpeta Inbox, con un título claro, la fecha, etiquetas (en la propiedad «tags», que es la que reconoce Obsidian) y enlaces [[ ]] a las notas relacionadas que ya existan. Usa el formato de Plantillas/Plantilla de idea.md. Si lo que te mando es una tarea, guárdala en Inbox como tarea con su casilla y su fecha límite (Plantillas/Plantilla de tarea.md). No me copies el audio tal cual: ordénalo. Guárdate esto en tu memoria.
+
+PASO 6 · De una idea a un plan
+¿Qué ha apuntado Hermes hoy en Inbox? Con esa idea, hazme un plan en una nota nueva en Ideas, con sus propiedades (fecha y tags) y enlaces [[ ]] a las notas que tengan que ver.
+
+PASO 7 · Una web, a nota limpia
+Convierte esta página web en una nota limpia en Inbox, sin anuncios ni menús, con su título, la fecha, tags y el enlace a la página: ENLACE
+
+PASO 8 · El resumen de la semana
+Lee las notas que he creado o cambiado esta semana en Inbox e Ideas y hazme una nota en Diario, «Resumen semana AAAA-SS», con lo importante en 5 puntos, enlaces [[ ]] a cada nota y las 3 tareas que más prisa corren.
