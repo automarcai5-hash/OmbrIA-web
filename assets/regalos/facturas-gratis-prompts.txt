@@ -1,0 +1,33 @@
+Hola, Claude. Quiero montarme un programa de facturas gratis para mi negocio. Estás en una carpeta para él (por ejemplo «mis-facturas»). Abajo tienes 6 pasos. Hazlos así:
+- De uno en uno y en orden. Empieza ya por el PASO 1.
+- Al acabar cada paso, dime en una frase qué has hecho, recuérdame que abra index.html con doble clic (o que pulse F5 si ya lo tengo abierto) y espera a que te diga «sigue».
+- Lo que va entre corchetes [así], pregúntamelo antes de hacer ese paso.
+- En el PASO 3, si no hay una carpeta «gastos» con facturas de proveedores en PDF, dime que la cree y meta ahí mis PDF, y espera.
+- Háblame sin tecnicismos: no soy programador.
+
+PASO 1 · El programa de facturas
+Hazme un programa de facturación para mi negocio en un solo archivo index.html que funcione en mi ordenador, sin servidor y sin pagar nada. Que tenga:
+1) Mis datos: nombre del negocio, NIF, dirección y email, que salgan en cada factura.
+2) Clientes: nombre o empresa, NIF, dirección y email.
+3) Crear una factura: elijo el cliente, añado líneas (concepto, cantidad y precio), y calcula la base, el IVA (21 %, 10 %, 4 % o 0 %), la retención de IRPF si la marco (15 % o 7 %) y el total. El número se pone solo y seguido (2026-001, 2026-002…), con fecha y vencimiento.
+4) Descargar cada factura en PDF, limpia y profesional.
+5) Una lista con todas las facturas y su estado: Pendiente, Cobrada o Vencida (si se pasa el vencimiento).
+6) Un resumen arriba: facturado este mes, pendiente de cobro y el IVA del trimestre.
+Que guarde los datos en el navegador, que pueda exportarlo todo a Excel (CSV) y que se vea bien en el móvil. Diseño moderno y oscuro. Mete 5 clientes y 8 facturas de ejemplo inventados, para probarlo (luego los borro y pongo los míos).
+
+PASO 2 · Que sea tuyo
+Ponle arriba el nombre de mi negocio, [NOMBRE DE TU NEGOCIO], y usa como color principal [TU COLOR], también en el PDF de la factura. Y cuando marque una factura como cobrada, que salga una pequeña celebración.
+
+PASO 3 · Tus facturas de gasto, sin teclear
+En la carpeta «gastos» tengo facturas de proveedores en PDF. Léelas y añade al programa una sección «Gastos» con cada una: proveedor, fecha, número, base, IVA y total. Mételas ya, y deja un botón para añadir gastos a mano.
+
+PASO 4 · Que te paguen
+En las facturas vencidas, pon un botón «Reclamar» que abra mi correo con un email educado ya escrito para ese cliente, con el número, el importe y los días de retraso.
+
+PASO 5 · Lo del trimestre
+Añade una sección «Trimestre»: lo que he facturado y lo que he gastado, el IVA que he cobrado, el IVA que he pagado en los gastos y la diferencia, más las retenciones de IRPF que me han hecho. Para tenerlo a mano cuando hable con mi gestoría. Que ponga claro que es orientativo.
+
+PASO 6 · Extra: del presupuesto a la factura
+Añade presupuestos: los hago igual que una factura, los descargo en PDF y, cuando el cliente dice que sí, con un botón «Convertir en factura» se crea la factura con su número siguiente.
+
+Más en https://ombria.es · Marc Chirlaque

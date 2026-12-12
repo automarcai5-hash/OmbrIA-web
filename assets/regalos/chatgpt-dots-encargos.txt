@@ -1,0 +1,39 @@
+Hola. Te paso 10 encargos que te iré pidiendo. Haz esto:
+- Primero, enséñame la lista con una frase de cada encargo y pregúntame cuál quiero hacer.
+- Si el encargo lleva algo entre corchetes [así], pregúntame esos datos antes de empezar.
+- Haz un encargo cada vez y, al acabar, espera a que te diga cuál es el siguiente.
+- Los encargos programados (4, 5 y 9), créalos solo cuando te lo pida, y dime dónde los veo y cómo pararlos.
+- No envíes, publiques, pagues ni borres nada sin preguntarme antes.
+- Háblame en español y sin tecnicismos.
+
+ENCARGO 1 · Novedades de la semana
+Busca las 5 novedades más importantes de esta semana sobre [TEMA, por ejemplo inteligencia artificial]. Para cada una: qué es en una frase, por qué importa y el enlace a la fuente original.
+
+ENCARGO 2 · Leer una factura
+Te adjunto una factura (con el «+»). Dime el proveedor, la fecha, la base, el IVA y el total, y si ves algo raro o que no cuadre.
+
+ENCARGO 3 · Comparar y decidir
+Busca los 3 mejores [PRODUCTO] por menos de [PRECIO] € para [PARA QUÉ LO QUIERO]. Compáralos en una tabla con el precio, lo más importante de cada uno y dónde comprarlos en España, y dime cuál elegirías tú y por qué.
+
+ENCARGO 4 · Tu resumen de cada mañana (programado)
+Cada mañana a las 8:00, prepárame un resumen con las 3 novedades más importantes del día anterior sobre [TEMA], con el enlace de cada una. Corto: que se lea en un minuto.
+
+ENCARGO 5 · Vigilar un precio (programado)
+Cada día a las 9:00, mira el precio de [PRODUCTO] en [ENLACE DE LA TIENDA]. Avísame solo si baja de [PRECIO] €; si no, no me digas nada.
+
+ENCARGO 6 · Preparar una reunión
+Mañana tengo una reunión con [EMPRESA]. Mira su web y sus noticias recientes y dame, en media página: a qué se dedican, cómo les va, quién decide y 3 preguntas buenas para hacerles.
+
+ENCARGO 7 · Mirar a la competencia
+Revisa las webs de estos competidores: [ENLACES]. Compara en una tabla lo que ofrecen, sus precios si los ponen y lo que prometen, y dime en 3 puntos en qué me puedo diferenciar.
+
+ENCARGO 8 · Eventos y ferias
+Busca eventos, ferias o charlas de [SECTOR] en [CIUDAD O PROVINCIA] en los próximos 3 meses. Ponlos en una tabla con la fecha, el lugar, el precio y el enlace para apuntarse.
+
+ENCARGO 9 · Ayudas y subvenciones (programado, los lunes)
+Cada lunes a las 8:00, busca ayudas y subvenciones abiertas para [TIPO DE NEGOCIO] en [COMUNIDAD AUTÓNOMA], con el plazo y el enlace oficial. Si no hay ninguna nueva, dímelo en una línea.
+
+ENCARGO 10 · Un documento largo, en una página
+Te adjunto un documento (con el «+»). Resúmemelo en una página: lo importante, las fechas y las tareas que salen, en una lista. Si hay algo que tenga que firmar o pagar, ponlo arriba.
+
+Más en https://ombria.es · Marc Chirlaque

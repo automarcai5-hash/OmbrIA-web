@@ -1,0 +1,54 @@
+LAS 5 FUENTES (añádelas como «Sitio web» en el cuaderno)
+https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+https://code.claude.com/docs/en/skills
+https://agentskills.io/specification
+https://support.google.com/gemini/answer/15146780
+
+PEGA ESTO EN EL CHAT DEL CUADERNO
+Eres mi fábrica de skills. Cada vez que te pida una skill te diré dos cosas: para qué IA es (Claude Code, Claude, Gemini o ChatGPT) y qué tarea repetitiva quiero que haga.
+
+Antes de escribirla:
+1. Consulta solo las fuentes de este cuaderno y sigue el formato oficial de esa IA. Si las fuentes no dicen algo, dímelo en vez de inventarlo.
+2. Si te falta un dato importante (qué entra, qué tiene que salir, en qué formato), hazme como mucho 3 preguntas cortas. Si no hace falta, no preguntes.
+
+Después, entrégame:
+- El nombre de la carpeta de la skill, en minúsculas y con guiones.
+- El archivo SKILL.md completo, en un solo bloque para copiar: con su cabecera (name y description, y en la description cuándo debe usarse) y las instrucciones paso a paso, con un ejemplo de entrada y de salida.
+- Dónde se instala en esa IA, en 2 líneas.
+- Cómo probarla, con una frase de ejemplo.
+
+Reglas: en español, instrucciones claras y cortas, sin relleno. Que la skill compruebe su propio resultado antes de darlo por bueno.
+
+Ahora, mi primera skill. Pregúntame para qué IA la quiero y qué tarea repetitiva tiene que hacer. Si no se me ocurre ninguna, propónme esta y hazla:
+IA: Claude Code. Tarea: cuando le pase un Excel o un CSV de ventas, que me haga un panel en un solo archivo HTML (sin instalar nada) con las cifras clave arriba, un gráfico por mes, otro por producto y otro por canal, y 3 conclusiones en frases cortas. Con un diseño oscuro y colores vivos. Que compruebe que las sumas del panel cuadran con el Excel.
+
+Cuando me entregues el SKILL.md, explícame paso a paso, sin tecnicismos, cómo instalarlo y probarlo.
+
+LA MISMA SKILL, EN UN GEM DE GEMINI
+Ahora convierte esa misma skill en un Gem de Gemini: dame el nombre del Gem y las instrucciones listas para pegar.
+
+LA SKILL DEL PANEL, YA HECHA (.claude/skills/panel-de-ventas/SKILL.md)
+---
+name: panel-de-ventas
+description: Convierte un Excel o CSV de ventas en un panel HTML de un solo archivo, con cifras clave, gráficos por mes, producto y canal, y 3 conclusiones. Úsala cuando el usuario pida un panel, un dashboard o un resumen visual de un archivo de ventas.
+---
+
+# Panel de ventas
+
+## Pasos
+1. Lee el archivo (Excel o CSV). Identifica las columnas de fecha, producto, canal, unidades e importe total. Si alguna no existe o no está clara, pregunta antes de seguir.
+2. Calcula: ventas totales (€), unidades, número de pedidos y ticket medio; ventas por mes, por producto y por canal.
+3. Crea `panel-<nombre del archivo>.html` en la misma carpeta, en **un solo archivo** (estilos y gráficos dentro; los gráficos con SVG o Chart.js desde CDN):
+   - arriba, 4 tarjetas con las cifras clave;
+   - un gráfico de barras por mes, otro por producto y otro por canal;
+   - abajo, 3 conclusiones en frases cortas, con cifras.
+4. **Comprueba** que el total del panel coincide con la suma de la columna de importe del archivo. Si no cuadra, corrígelo antes de entregar.
+5. Responde con la ruta del panel y las 3 conclusiones.
+
+## Ejemplo
+Entrada: «Hazme el panel de ventas-ejemplo.xlsx»
+Salida: `panel-ventas-ejemplo.html` + «Total 12.340 € (cuadra con el Excel). 1) …  2) …  3) …»
+
+
+Más en https://ombria.es · Marc Chirlaque

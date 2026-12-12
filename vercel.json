@@ -129,6 +129,18 @@
       "destination": "/segundo-cerebro.html"
     },
     {
+      "source": "/facturas-gratis",
+      "destination": "/facturas-gratis.html"
+    },
+    {
+      "source": "/chatgpt-dots",
+      "destination": "/chatgpt-dots.html"
+    },
+    {
+      "source": "/fabrica-skills",
+      "destination": "/fabrica-skills.html"
+    },
+    {
       "source": "/claude-code-7-usos",
       "destination": "/claude-code-7-usos.html"
     },
