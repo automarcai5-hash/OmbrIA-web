@@ -141,6 +141,10 @@
       "destination": "/fabrica-skills.html"
     },
     {
+      "source": "/deepseek-vs-claude",
+      "destination": "/deepseek-vs-claude.html"
+    },
+    {
       "source": "/claude-code-7-usos",
       "destination": "/claude-code-7-usos.html"
     },
