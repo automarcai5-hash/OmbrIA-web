@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>🔥 Bosque en llamas</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#0b1811;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-tap-highlight-color:transparent}
+
+  canvas{position:fixed;inset:0;display:block;cursor:crosshair;touch-action:none}
+
+  /* ---------- HUD ---------- */
+  #hud{
+    position:fixed;top:14px;left:50%;transform:translateX(-50%);
+    display:flex;gap:8px;align-items:stretch;padding:8px;
+    border-radius:18px;
+    background:rgba(8,20,14,.55);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(120,220,160,.16);
+    box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+    color:#e2f7e8;user-select:none;z-index:20;
+    max-width:calc(100vw - 24px);
+  }
+  .pill{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.055);
+    min-width:76px;transition:background .25s ease;
+  }
+  .pill.wide{min-width:158px;align-items:stretch;gap:6px}
+  .label{
+    font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:#7fd39a;font-weight:700;white-space:nowrap;
+  }
+  .value{font-size:19px;font-weight:800;line-height:1.15;
+    font-variant-numeric:tabular-nums}
+  .bar{height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+  .fill{height:100%;width:0%;border-radius:4px;
+    background:linear-gradient(90deg,#4ade80,#fbbf24,#ef4444);
+    transition:width .3s ease}
+  #firePill.danger .label{color:#ff9a6b}
+  #firePill.danger{animation:pulseDanger 1s ease-in-out infinite}
+  @keyframes pulseDanger{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,90,40,0)}
+    50%{box-shadow:0 0 0 5px rgba(255,90,40,.16)}
+  }
+
+  /* ---------- Overlay final ---------- */
+  #overlay{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:20px;z-index:30;
+    background:radial-gradient(circle at 50% 40%,rgba(50,15,0,.55),rgba(3,8,5,.88));
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  }
+  #overlay.hidden{display:none}
+  .panel{
+    width:min(420px,100%);padding:34px 30px 30px;border-radius:26px;text-align:center;
+    background:linear-gradient(160deg,rgba(28,44,34,.95),rgba(12,22,16,.97));
+    border:1px solid rgba(140,230,180,.18);
+    box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);
+    animation:pop .45s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop{from{transform:scale(.86) translateY(12px);opacity:0}
+                 to{transform:scale(1) translateY(0);opacity:1}}
+  .panel .emoji{font-size:46px;line-height:1;margin-bottom:8px;
+    filter:drop-shadow(0 0 18px rgba(255,120,40,.65));
+    animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+  .panel h1{font-size:24px;color:#ffe4d0;letter-spacing:-.4px;margin-bottom:8px}
+  .panel p{font-size:14px;color:#9dbcab;margin-bottom:22px}
+  .ovstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+  .ovstats div{
+    display:flex;flex-direction:column;gap:3px;padding:11px 8px;border-radius:14px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);
+  }
+  .ovstats span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:#7fd39a;font-weight:700}
+  .ovstats strong{font-size:21px;color:#e9fff1;font-variant-numeric:tabular-nums}
+  #again{
+    width:100%;padding:15px;border:none;border-radius:15px;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.02em;
+    color:#0d1f14;
+    background:linear-gradient(180deg,#7ef0a8,#3fc47a);
+    box-shadow:0 8px 24px rgba(80,220,140,.3),inset 0 -3px 0 rgba(0,0,0,.15);
+    transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
+  }
+  #again:hover{transform:translateY(-2px);filter:brightness(1.07);
+    box-shadow:0 12px 30px rgba(80,220,140,.4),inset 0 -3px 0 rgba(0,0,0,.15)}
+  #again:active{transform:translateY(1px) scale(.99)}
+
+  @media (max-width:560px){
+    #hud{top:8px;gap:5px;padding:6px;border-radius:14px}
+    .pill{min-width:58px;padding:5px 8px}
+    .pill.wide{min-width:104px}
+    .value{font-size:15px}
+    .label{font-size:8px;letter-spacing:.08em}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div class="pill"><span class="label">Puntos</span><span class="value" id="hPoints">0</span></div>
+  <div class="pill"><span class="label">Salvados</span><span class="value" id="hSaved">0</span></div>
+  <div class="pill"><span class="label">Tiempo</span><span class="value" id="hTime">0:00</span></div>
+  <div class="pill wide" id="firePill">
+    <span class="label">Bosque quemado</span>
+    <div class="bar"><div class="fill" id="fireFill"></div></div>
+  </div>
+</div>
+
+<div id="start" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:31;background:radial-gradient(circle at 50% 40%,rgba(20,40,25,.55),rgba(3,8,5,.85));backdrop-filter:blur(5px)">
+  <button id="startBtn" style="padding:18px 46px;border:none;border-radius:16px;cursor:pointer;font:800 22px system-ui,sans-serif;color:#0d1f14;background:linear-gradient(180deg,#7ef0a8,#3fc47a);box-shadow:0 8px 24px rgba(80,220,140,.35)">Empezar</button>
+</div>
+<div id="overlay" class="hidden">
+  <div class="panel">
+    <div class="emoji">🔥</div>
+    <h1>El bosque se quemó</h1>
+    <p>Más de la mitad de los árboles han ardido. ¡Inténtalo de nuevo!</p>
+    <div class="ovstats">
+      <div><span>Puntos</span><strong id="ovPoints">0</strong></div>
+      <div><span>Salvados</span><strong id="ovSaved">0</strong></div>
+      <div><span>Tiempo</span><strong id="ovTime">0:00</strong></div>
+      <div><span>Quemados</span><strong id="ovBurnt">0</strong></div>
+    </div>
+    <button id="again">Jugar otra vez</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================= BÁSICOS ======================= */
+  const TAU = Math.PI * 2;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  let W = 0, H = 0, DPR = 1;
+  let bgCanvas = null;
+
+  let trees = [];
+  let particles = [];
+  let rings = [];
+  let texts = [];
+
+  let state = 'playing';           // 'playing' | 'over'
+  let elapsed = 0, points = 0, saved = 0;
+  let totalTrees = 0, burntCount = 0;
+  let igniteTimer = 0, animTime = 0;
+  let combo = 0, comboTimer = 0;
+  let hudAcc = 0, lastTs = 0;
+
+  const BURN_TIME       = 8.5;    // segundos que arde un árbol
+  const SPREAD_INTERVAL = 1.7;    // cada cuánto intenta contagiar
+  const SPREAD_PROB     = 0.14;   // probabilidad por vecino
+  const SPREAD_RADIUS   = 78;     // radio de contagio (px)
+  const WET_TIME        = 6;      // segundos mojado (no se puede quemar)
+  const LOSE_FRACTION   = 0.5;
+
+  const rnd   = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+
+  const $ = id => document.getElementById(id);
+  const overlay  = $('overlay');
+  const hPoints  = $('hPoints');
+  const hSaved   = $('hSaved');
+  const hTime    = $('hTime');
+  const fireFill = $('fireFill');
+  const firePill = $('firePill');
+
+  /* ======================= FONDO ======================= */
+  function buildBackground() {
+    bgCanvas = document.createElement('canvas');
+    bgCanvas.width  = Math.max(1, Math.floor(W * DPR));
+    bgCanvas.height = Math.max(1, Math.floor(H * DPR));
+    const g = bgCanvas.getContext('2d');
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    // base
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0,   '#1b3b22');
+    grad.addColorStop(0.5, '#14301c');
+    grad.addColorStop(1,   '#0e2417');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+
+    // manchas suaves de luz / sombra
+    for (let i = 0; i < 300; i++) {
+      const x = Math.random() * W, y = Math.random() * H, r = rnd(60, 230);
+      const light = Math.random() < 0.5;
+      const rg = g.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, light ? 'rgba(62,124,66,0.13)' : 'rgba(8,24,14,0.16)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rg;
+      g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+
+    // matitas de hierba
+    g.lineCap = 'round';
+    const tufts = Math.round((W * H) / 2400);
+    for (let i = 0; i < tufts; i++) {
+      const x = Math.random() * W, y = Math.random() * H;
+      const h = rnd(3, 7.5), a = rnd(-0.7, 0.7);
+      const c1 = 38 + Math.random() * 45 | 0;
+      const c2 = 88 + Math.random() * 65 | 0;
+      const c3 = 46 + Math.random() * 35 | 0;
+      g.strokeStyle = `rgba(${c1},${c2},${c3},${(0.10 + Math.random() * 0.18).toFixed(3)})`;
+      g.lineWidth = rnd(0.8, 1.6);
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + Math.sin(a) * h, y - Math.cos(a) * h);
+      g.stroke();
+    }
+  }
+
+  /* ======================= ÁRBOLES ======================= */
+  function makeTree(x, y, r) {
+    const blobs = [];
+    for (let i = 0; i < 4; i++) {
+      blobs.push({
+        a: (i / 4) * TAU + rnd(-0.28, 0.28),
+        d: rnd(0.30, 0.48),
+        s: rnd(0.52, 0.68)
+      });
+    }
+    blobs.push({ a: 0, d: 0, s: 0.80 }); // centro
+
+    return {
+      x, y, r,
+      hue: rnd(88, 132),
+      sat: rnd(38, 58),
+      lig: rnd(19, 30),
+      phase: Math.random() * TAU,
+      blobs,
+      state: 'alive',      // 'alive' | 'burning' | 'burnt' | 'wet'
+      grow: 0,
+      burnLeft: 0,
+      spreadTimer: 0,
+      wetLeft: 0,
+      pAcc: 0,
+      savedBefore: false,
+      neighbors: []
+    };
+  }
+
+  function generateTrees() {
+    trees = [];
+    const target = clamp(Math.round((W * H) / 9000), 80, 320);
+    const areaPerTree = (W * H) / target;
+    const minDist = clamp(Math.sqrt(areaPerTree) * 0.56, 20, 58);
+
+    let attempts = 0;
+    const maxAttempts = target * 60;
+
+    while (trees.length < target && attempts < maxAttempts) {
+      attempts++;
+      const r = rnd(10, 16);
+      const x = rnd(r + 8, Math.max(r + 9, W - r - 8));
+      const y = rnd(r + 8, Math.max(r + 9, H - r - 8));
+      if (x < 0 || y < 0) continue;
+
+      let ok = true;
+      for (let i = 0; i < trees.length; i++) {
+        const dx = trees[i].x - x, dy = trees[i].y - y;
+        if (dx * dx + dy * dy < minDist * minDist) { ok = false; break; }
+      }
+      if (!ok) continue;
+      trees.push(makeTree(x, y, r));
+    }
+
+    // vecinos (para el contagio)
+    const R2 = SPREAD_RADIUS * SPREAD_RADIUS;
+    for (let i = 0; i < trees.length; i++) {
+      const a = trees[i];
+      a.neighbors = [];
+      for (let j = 0; j < trees.length; j++) {
+        if (i === j) continue;
+        const b = trees[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        if (dx * dx + dy * dy < R2) a.neighbors.push(j);
+      }
+    }
+
+    totalTrees = trees.length;
+    burntCount = 0;
+  }
+
+  /* ======================= FUEGO ======================= */
+  function startFire(t) {
+    if (t.state !== 'alive') return;
+    t.state = 'burning';
+    t.burnLeft = BURN_TIME * rnd(0.85, 1.15);
+    t.spreadTimer = rnd(0.7, 1.4);
+    t.pAcc = 0;
+    for (let i = 0; i < 8; i++) spawnFire(t);
+  }
+
+  function igniteRandom() {
+    const alive = [];
+    for (let i = 0; i < trees.length; i++) {
+      const t = trees[i];
+      if (t.state === 'alive' && t.grow >= 1) alive.push(t);
+    }
+    if (!alive.length) return;
+    startFire(alive[(Math.random() * alive.length) | 0]);
+  }
+
+  function extinguish(t) {
+    if (t.state !== 'burning') return;
+    t.state = 'wet';
+    t.wetLeft = WET_TIME;
+    t.burnLeft = 0;
+
+    combo = comboTimer > 0 ? combo + 1 : 1;
+    comboTimer = 1.6;
+    const gain = 10 + (combo - 1) * 5;
+    points += gain;
+
+    if (!t.savedBefore) { t.savedBefore = true; saved++; }
+
+    spawnSplash(t.x, t.y, t.r);
+    texts.push({
+      x: t.x, y: t.y - t.r - 8,
+      life: 1.0, max: 1.0,
+      text: '+' + gain + (combo > 1 ? ' x' + combo : '')
+    });
+  }
+
+  /* ======================= PARTÍCULAS ======================= */
+  function spawnFire(t) {
+    if (particles.length > 1300) return;
+    const a = Math.random() * TAU;
+    const d = Math.random() * t.r * 0.85;
+    const x = t.x + Math.cos(a) * d;
+    const y = t.y + Math.sin(a) * d;
+
+    const life = rnd(0.35, 0.8);
+    particles.push({
+      type: 'fire', x, y,
+      vx: rnd(-9, 9), vy: rnd(-34, -9),
+      life, max: life,
+      size: rnd(3, 7),
+      g: 120 + Math.random() * 90,
+      b: Math.random() * 55
+    });
+
+    if (Math.random() < 0.22) {
+      const sl = rnd(1.0, 2.0);
+      particles.push({
+        type: 'smoke', x, y,
+        vx: rnd(-7, 7), vy: rnd(-26, -10),
+        life: sl, max: sl,
+        size: rnd(6, 13),
+        c: 62 + Math.random() * 55
+      });
+    }
+  }
+
+  function spawnAshBurst(t) {
+    for (let i = 0; i < 10; i++) {
+      const a = Math.random() * TAU;
+      const sp = rnd(20, 90);
+      const life = rnd(0.5, 1.2);
+      particles.push({
+        type: 'smoke',
+        x: t.x, y: t.y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 12,
+        life, max: life,
+        size: rnd(5, 11),
+        c: 55 + Math.random() * 40,
+        drag: 2.2
+      });
+    }
+  }
+
+  function spawnSplash(x, y, r) {
+    rings.push({ x, y, r: r * 0.5, maxR: r * 2.7, life: 0.45, max: 0.45 });
+    rings.push({ x, y, r: r * 0.15, maxR: r * 1.7, life: 0.30, max: 0.30 });
+
+    for (let i = 0; i < 20; i++) {
+      const a = Math.random() * TAU;
+      const sp = rnd(60, 230);
+      const life = rnd(0.30, 0.55);
+      particles.push({
+        type: 'water',
+        x, y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life, max: life,
+        size: rnd(2, 5.5),
+        drag: 3.6
+      });
+    }
+  }
+
+  /* ======================= LÓGICA ======================= */
+  function updateGame(dt) {
+    elapsed += dt;
+
+    if (comboTimer > 0) {
+      comboTimer -= dt;
+      if (comboTimer <= 0) combo = 0;
+    }
+
+    // nuevo foco de incendio
+    igniteTimer -= dt;
+    if (igniteTimer <= 0) {
+      igniteTimer = Math.max(1.6, 3.2 - elapsed * 0.012);
+      igniteRandom();
+    }
+
+    let burnt = 0;
+
+    for (let i = 0; i < trees.length; i++) {
+      const t = trees[i];
+
+      if (t.grow < 1) t.grow = Math.min(1, t.grow + dt * 2.2);
+
+      if (t.state === 'burnt') { burnt++; continue; }
+
+      if (t.state === 'burning') {
+        t.burnLeft -= dt;
+        t.spreadTimer -= dt;
+
+        // partículas
+        t.pAcc += dt;
+        while (t.pAcc > 0.062) { t.pAcc -= 0.062; spawnFire(t); }
+
+        // contagio
+        if (t.spreadTimer <= 0) {
+          t.spreadTimer = SPREAD_INTERVAL * rnd(0.75, 1.25);
+          for (let k = 0; k < t.neighbors.length; k++) {
+            const n = trees[t.neighbors[k]];
+            if (n.state === 'alive' && n.grow >= 1 && Math.random() < SPREAD_PROB) {
+              startFire(n);
+            }
+          }
+        }
+
+        // se consume
+        if (t.burnLeft <= 0) {
+          t.state = 'burnt';
+          t.burnLeft = 0;
+          spawnAshBurst(t);
+        }
+
+      } else if (t.state === 'wet') {
+        t.wetLeft -= dt;
+        if (t.wetLeft <= 0) t.state = 'alive';
+      }
+    }
+
+    burntCount = burnt;
+
+    if (burnt >= Math.ceil(totalTrees * LOSE_FRACTION)) endGame();
+  }
+
+  function updateFX(dt) {
+    animTime += dt;
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.drag) {
+        const f = Math.max(0, 1 - p.drag * dt);
+        p.vx *= f; p.vy *= f;
+      }
+    }
+
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const rg = rings[i];
+      rg.life -= dt;
+      rg.r += (rg.maxR - rg.r) * Math.min(1, dt * 9);
+      if (rg.life <= 0) rings.splice(i, 1);
+    }
+
+    for (let i = texts.length - 1; i >= 0; i--) {
+      const tx = texts[i];
+      tx.life -= dt;
+      tx.y -= dt * 30;
+      if (tx.life <= 0) texts.splice(i, 1);
+    }
+  }
+
+  /* ======================= DIBUJO ======================= */
+  function drawBurnt(t) {
+    const r = t.r;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(t.x + 3, t.y + 4.5, r * 0.8, r * 0.62, 0, 0, TAU);
+    ctx.fill();
+
+    // rescoldos
+    const pulse = 0.5 + 0.5 * Math.sin(animTime * 3 + t.phase);
+    ctx.fillStyle = `rgba(255,95,20,${(0.08 + 0.09 * pulse).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(t.x, t.y, r * 1.0, 0, TAU); ctx.fill();
+
+    // ceniza
+    ctx.fillStyle = 'rgba(58,50,44,0.92)';
+    ctx.beginPath(); ctx.arc(t.x, t.y, r * 0.55, 0, TAU); ctx.fill();
+
+    // ramas carbonizadas
+    ctx.strokeStyle = 'rgba(26,20,16,0.95)';
+    ctx.lineWidth = Math.max(1.2, r * 0.16);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 5; i++) {
+      const a = t.phase + i * TAU / 5;
+      const len = r * (0.55 + 0.28 * Math.abs(Math.sin(t.phase + i)));
+      ctx.beginPath();
+      ctx.moveTo(t.x + Math.cos(a) * r * 0.14, t.y + Math.sin(a) * r * 0.14);
+      ctx.lineTo(t.x + Math.cos(a) * len, t.y + Math.sin(a) * len);
+      ctx.stroke();
+    }
+  }
+
+  function drawTree(t) {
+    if (t.state === 'burnt') { drawBurnt(t); return; }
+
+    const gs = 0.32 + 0.68 * easeOut(t.grow);
+    const r  = t.r * gs;
+    const sway = Math.sin(animTime * 1.2 + t.phase) * 1.1;
+    const cx = t.x + sway;
+    const cy = t.y + Math.cos(animTime * 0.9 + t.phase) * 0.8;
+
+    const burning = t.state === 'burning';
+    const wet     = t.state === 'wet';
+
+    // halo de fuego
+    if (burning) {
+      const pulse = 0.65 + 0.35 * Math.sin(animTime * 9 + t.phase);
+      const gr = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, r * 2.7);
+      gr.addColorStop(0, `rgba(255,125,35,${(0.20 + 0.10 * pulse).toFixed(3)})`);
+      gr.addColorStop(1, 'rgba(255,60,0,0)');
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 2.7, 0, TAU); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // sombra
+    ctx.fillStyle = 'rgba(0,0,0,0.30)';
+    ctx.beginPath();
+    ctx.ellipse(t.x + 3.5, t.y + 5, r * 1.0, r * 0.84, 0, 0, TAU);
+    ctx.fill();
+
+    // colores
+    let h = t.hue, s = t.sat, l = t.lig;
+    if (burning) { s = t.sat * 0.5;  l = t.lig * 0.78; }
+    if (wet)     { h = 176; s = t.sat * 0.62; l = t.lig * 0.95; }
+
+    // copa: masas oscuras
+    ctx.fillStyle = `hsl(${h},${s}%,${l}%)`;
+    for (let i = 0; i < t.blobs.length; i++) {
+      const b = t.blobs[i];
+      const bx = cx + Math.cos(b.a) * b.d * r;
+      const by = cy + Math.sin(b.a) * b.d * r;
+      ctx.beginPath(); ctx.arc(bx, by, b.s * r, 0, TAU); ctx.fill();
+    }
+
+    // luces
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = `hsl(${h},${s}%,${l + 9}%)`;
+    for (let i = 0; i < t.blobs.length; i++) {
+      const b = t.blobs[i];
+      const bx = cx + Math.cos(b.a) * b.d * r - r * 0.13;
+      const by = cy + Math.sin(b.a) * b.d * r - r * 0.16;
+      ctx.beginPath(); ctx.arc(bx, by, b.s * r * 0.60, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // brillo superior
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = `hsl(${h},${Math.max(0, s - 12)}%,${l + 21}%)`;
+    ctx.beginPath();
+    ctx.arc(cx - r * 0.18, cy - r * 0.24, r * 0.30, 0, TAU);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // aro de agua si está mojado
+    if (wet) {
+      const a = 0.22 + 0.16 * Math.sin(animTime * 4.5 + t.phase);
+      ctx.strokeStyle = `rgba(150,225,255,${a.toFixed(3)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 1.18, 0, TAU); ctx.stroke();
+    }
+
+    // llamas
+    if (burning) {
+      ctx.globalCompositeOperation = 'lighter';
+      const n = 6;
+      for (let i = 0; i < n; i++) {
+        const a = t.phase + i * TAU / n + animTime * 2.2;
+        const rad = r * 0.55 * (0.5 + 0.5 * Math.abs(Math.sin(animTime * 3 + i)));
+        const fx = cx + Math.cos(a) * rad;
+        const fy = cy + Math.sin(a) * rad * 0.9 - r * 0.25;
+        const fr = r * (0.34 + 0.20 * Math.abs(Math.sin(animTime * 7 + i * 1.3)));
+        const gg = 140 + ((i * 27) % 95);
+        const bb = 30 + ((i * 19) % 55);
+        ctx.fillStyle = `rgba(255,${gg},${bb},0.55)`;
+        ctx.beginPath(); ctx.arc(fx, fy, fr, 0, TAU); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,242,185,0.32)';
+      ctx.beginPath(); ctx.arc(cx, cy - r * 0.1, r * 0.5, 0, TAU); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  function renderFX() {
+    // humo (detrás)
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (p.type !== 'smoke') continue;
+      const a = p.life / p.max;
+      const c = p.c | 0;
+      ctx.fillStyle = `rgba(${c},${c},${c},${(a * 0.14).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * (1.9 - a * 0.7), 0, TAU);
+      ctx.fill();
+    }
+
+    // fuego (aditivo)
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (p.type !== 'fire') continue;
+      const a = p.life / p.max;
+      ctx.fillStyle = `rgba(255,${p.g | 0},${p.b | 0},${(a * 0.85).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * (0.35 + 0.65 * a), 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    // agua
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (p.type !== 'water') continue;
+      const a = p.life / p.max;
+      ctx.fillStyle = `rgba(155,225,255,${(a * 0.9).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * a, 0, TAU);
+      ctx.fill();
+    }
+
+    // ondas de agua
+    for (let i = 0; i < rings.length; i++) {
+      const rg = rings[i];
+      const a = rg.life / rg.max;
+      ctx.strokeStyle = `rgba(155,228,255,${(a * 0.7).toFixed(3)})`;
+      ctx.lineWidth = 0.6 + 2.6 * a;
+      ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, TAU); ctx.stroke();
+    }
+
+    // textos flotantes
+    if (texts.length) {
+      ctx.font = '800 16px system-ui,-apple-system,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < texts.length; i++) {
+        const tx = texts[i];
+        const a = tx.life / tx.max;
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = `rgba(0,25,35,${(a * 0.55).toFixed(3)})`;
+        ctx.strokeText(tx.text, tx.x, tx.y);
+        ctx.fillStyle = `rgba(170,235,255,${a.toFixed(3)})`;
+        ctx.fillText(tx.text, tx.x, tx.y);
+      }
+      ctx.textBaseline = 'alphabetic';
+    }
+  }
+
+  function render() {
+    ctx.drawImage(bgCanvas, 0, 0, W, H);
+
+    // primero los que no arden, luego los que arden (encima)
+    for (let i = 0; i < trees.length; i++) {
+      if (trees[i].state !== 'burning') drawTree(trees[i]);
+    }
+    for (let i = 0; i < trees.length; i++) {
+      if (trees[i].state === 'burning') drawTree(trees[i]);
+    }
+
+    renderFX();
+  }
+
+  /* ======================= HUD ======================= */
+  function fmtTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  function updateHud() {
+    hPoints.textContent = points;
+    hSaved.textContent  = saved;
+    hTime.textContent   = fmtTime(elapsed);
+
+    const pct = totalTrees ? (burntCount / totalTrees) * 100 : 0;
+    fireFill.style.width = pct.toFixed(1) + '%';
+    firePill.classList.toggle('danger', pct > 32);
+  }
+
+  /* ======================= FIN / INICIO ======================= */
+  function endGame() {
+    if (state === 'over') return;
+    state = 'over';
+    combo = 0; comboTimer = 0;
+
+    $('ovPoints').textContent = points;
+    $('ovSaved').textContent  = saved;
+    $('ovTime').textContent   = fmtTime(elapsed);
+    $('ovBurnt').textContent  = burntCount;
+
+    overlay.classList.remove('hidden');
+  }
+
+  function newGame() {
+    particles.length = 0;
+    rings.length = 0;
+    texts.length = 0;
+
+    elapsed = 0;
+    points = 0;
+    saved = 0;
+    combo = 0;
+    comboTimer = 0;
+    igniteTimer = 1.6;
+    state = 'playing';
+
+    generateTrees();
+    overlay.classList.add('hidden');
+    updateHud();
+  }
+
+  /* ======================= EVENTOS ======================= */
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width  = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildBackground();
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    if (state !== 'playing') return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    let best = null, bestD = Infinity;
+    for (let i = 0; i < trees.length; i++) {
+      const t = trees[i];
+      if (t.state !== 'burning') continue;
+      const dx = t.x - mx, dy = t.y - my;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < t.r + 18 && d < bestD) { bestD = d; best = t; }
+    }
+
+    if (best) {
+      extinguish(best);
+    } else {
+      rings.push({ x: mx, y: my, r: 2, maxR: 20, life: 0.28, max: 0.28 });
+    }
+  }, { passive: true });
+
+  $('again').addEventListener('click', newGame);
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resize();
+      if (!trees.length) { newGame(); return; }
+      // reencajar los árboles en la nueva ventana
+      for (let i = 0; i < trees.length; i++) {
+        const t = trees[i];
+        t.x = clamp(t.x, 24, Math.max(24, W - 24));
+        t.y = clamp(t.y, 24, Math.max(24, H - 24));
+      }
+    }, 180);
+  });
+
+  /* ======================= BUCLE ======================= */
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (!lastTs) lastTs = ts;
+    let dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (dt > 0.05) dt = 0.05;
+    if (dt < 0) dt = 0;
+
+    if (state === 'playing') updateGame(dt);
+    updateFX(dt);
+    render();
+
+    hudAcc += dt;
+    if (hudAcc >= 0.1) { hudAcc = 0; updateHud(); }
+  }
+
+  /* ======================= ARRANQUE ======================= */
+  resize();
+  generateTrees();
+  state = 'menu';
+  $('startBtn').addEventListener('click', () => { $('start').style.display = 'none'; newGame(); });
+  requestAnimationFrame(loop);
+
+})();
+</script>
+</body>
+</html>
